@@ -74,10 +74,20 @@ export const ApproveDrivers = () => {
 
   return (
     <div>
-      <h1 className="page-title">Approve Registered Drivers</h1>
-      <p className="page-subtitle">Only drivers registered under the same SACCO appear here.</p>
+      <h1 className="page-title">
+        Approve Registered Drivers
+        </h1>
+      <p className="page-subtitle">
+        Only drivers registered under the same SACCO appear here.
+        </p>
 
-      {error ? <p className="auth-feedback auth-feedback-error">{error}</p> : null}
+      {
+      error ? 
+      <p className="auth-feedback auth-feedback-error">
+        {error}
+        </p> 
+        : null
+        }
 
       <div className="card" style={{ padding: 0 }}>
         <div className="data-table-wrap">
@@ -96,7 +106,9 @@ export const ApproveDrivers = () => {
             <tbody>
               {!loading && drivers.length === 0 ? (
                 <tr>
-                  <td colSpan="7" className="empty-table-cell">No SACCO drivers found for approval yet.</td>
+                  <td colSpan="7" className="empty-table-cell">
+                    No SACCO drivers found for approval yet.
+                    </td>
                 </tr>
               ) : null}
 
@@ -110,18 +122,29 @@ export const ApproveDrivers = () => {
                   <td><StatusBadge value={driver.status} /></td>
                   <td>
                     {driver.status === 'pending_approval' ? (
-                      <button className="btn btn-primary action-btn" disabled={busyDriverId === driver.id} onClick={() => handleApprove(driver.id)}>
+                      <button 
+                      className="btn btn-primary action-btn" 
+                      disabled={busyDriverId === driver.id} 
+                      onClick={() => handleApprove(driver.id)}>
                         {busyDriverId === driver.id ? 'Approving...' : 'Approve'}
                       </button>
                     ) : driver.status === 'blocked' || driver.status === 'block' ? (
-                      <button className="btn btn-primary action-btn" disabled={busyDriverId === driver.id} onClick={() => handleDriverStatus(driver, 'unblock')}>
+                      <button 
+                      className="btn btn-primary action-btn" 
+                      disabled={busyDriverId === driver.id} 
+                      onClick={() => handleDriverStatus(driver, 'unblock')}>
                         {busyDriverId === driver.id ? 'Updating...' : 'Unblock'}
                       </button>
                     ) : driver.status === 'active' ? (
-                      <button className="btn btn-outline action-btn" disabled={busyDriverId === driver.id} onClick={() => handleDriverStatus(driver, 'block')}>
+                      <button 
+                      className="btn btn-outline action-btn" 
+                      disabled={busyDriverId === driver.id} 
+                      onClick={() => handleDriverStatus(driver, 'block')}>
                         {busyDriverId === driver.id ? 'Updating...' : 'Block'}
                       </button>
-                    ) : <span className="table-success-text">{driver.status}</span>}
+                    ) : <span className="table-success-text">
+                      {driver.status}
+                      </span>}
                   </td>
                 </tr>
               ))}
@@ -190,31 +213,81 @@ export const RoutesTerminals = () => {
 
   return (
     <div>
-      <h1 className="page-title">Routes and Terminals</h1>
-      <p className="page-subtitle">Manage SACCO routes and the terminals used in fare management and queue dispatch.</p>
-      {error ? <p className="auth-feedback auth-feedback-error">{error}</p> : null}
+      <h1 className="page-title">
+        Routes and Terminals
+        </h1>
+      <p className="page-subtitle">
+        Manage SACCO routes and the terminals used in fare management and queue dispatch.
+        </p>
+      {
+      error ? 
+      <p className="auth-feedback auth-feedback-error">
+        {error}
+        </p>
+         : null
+         }
 
       <section className="card route-directory-panel">
         <div className="route-directory-toolbar">
-          <button className="btn btn-outline route-register-button" onClick={() => { setError(''); setModalOpen(true); }}>Register route</button>
-          <span className="route-count">{filteredRoutes.length} {filteredRoutes.length === 1 ? 'route' : 'routes'}</span>
+          <button 
+          className="btn btn-outline route-register-button" 
+          onClick={() => { setError(''); setModalOpen(true); }}>
+            Register route
+            </button>
+          <span className="route-count">
+            {filteredRoutes.length} {filteredRoutes.length === 1 ? 'route' : 'routes'}
+            </span>
+
           <div className="route-search-row">
-            <input className="form-input" aria-label="Search routes" placeholder="Search route, location or terminal" value={search} onChange={(event) => { setSearch(event.target.value); setPage(0); }} />
-            <span className="route-search-icon" aria-hidden="true">&#128269;</span>
+            <input 
+            className="form-input" 
+            aria-label="Search routes" 
+            placeholder="Search route, location or terminal" 
+            value={search} 
+            onChange={(event) => { setSearch(event.target.value); setPage(0); }} />
+            <span className="route-search-icon" aria-hidden="true">
+              &#128269;
+              </span>
           </div>
           <div className="route-pagination" aria-label="Route pages">
-            <button type="button" aria-label="Previous page" disabled={page === 0} onClick={() => setPage((current) => Math.max(0, current - 1))}>‹</button>
-            <span>{page + 1} / {pageCount}</span>
-            <button type="button" aria-label="Next page" disabled={page + 1 >= pageCount} onClick={() => setPage((current) => Math.min(pageCount - 1, current + 1))}>›</button>
+            <button 
+            type="button" 
+            aria-label="Previous page" 
+            disabled={page === 0} 
+            onClick={() => setPage((current) => Math.max(0, current - 1))}>
+              ‹
+              </button>
+            <span>
+              {page + 1} / {pageCount}
+              </span>
+            <button 
+            type="button" 
+            aria-label="Next page" 
+            disabled={page + 1 >= pageCount} 
+            onClick={() => setPage((current) => Math.min(pageCount - 1, current + 1))}>
+              ›
+              </button>
           </div>
         </div>
         <div className="data-table-wrap">
           <table className="data-table route-directory-table">
-            <thead><tr><th>#</th><th>Route</th><th>Location / Station</th><th>Terminals</th></tr></thead>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Route</th>
+                <th>Location / Station</th>
+                <th>Terminals</th>
+              </tr>
+            </thead>
             <tbody>
               {visibleRoutes.length === 0 ? <tr><td colSpan="4" className="empty-table-cell">{routes.length ? 'No routes match your search.' : 'No routes added yet.'}</td></tr> : null}
               {visibleRoutes.map((route, index) => (
-                <tr key={route.id}><td>{page * pageSize + index + 1}</td><td><strong>{route.route_name}</strong></td><td>{route.location || '—'}</td><td>{(route.terminals || []).map((terminal) => terminal.terminal_name).join(' → ') || 'No terminals listed'}</td></tr>
+                <tr key={route.id}>
+                  <td>{page * pageSize + index + 1}</td>
+                  <td><strong>{route.route_name}</strong></td>
+                  <td>{route.location || '—'}</td>
+                  <td>{(route.terminals || []).map((terminal) => terminal.terminal_name).join(' → ') || 'No terminals listed'}</td>
+                </tr>
               ))}
             </tbody>
           </table>
@@ -222,23 +295,61 @@ export const RoutesTerminals = () => {
       </section>
 
       {modalOpen ? <div className="dashboard-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setModalOpen(false); }}>
-        <section className="dashboard-modal" role="dialog" aria-modal="true" aria-labelledby="route-modal-title">
-          <div className="dashboard-modal-heading"><div><h2 id="route-modal-title">Register route</h2><p className="page-subtitle">Add a route and its ordered terminals.</p></div><button type="button" className="dashboard-modal-close" aria-label="Close" onClick={() => setModalOpen(false)}>×</button></div>
-          {error ? <p className="auth-feedback auth-feedback-error">{error}</p> : null}
+        <section 
+        className="dashboard-modal" 
+        role="dialog" 
+        aria-modal="true" 
+        aria-labelledby="route-modal-title">
+          <div className="dashboard-modal-heading"><div>
+            <h2 id="route-modal-title">
+              Register route
+              </h2>
+              <p className="page-subtitle">
+                Add a route and its ordered terminals.
+                </p>
+                </div>
+                <button 
+                type="button" 
+                className="dashboard-modal-close" 
+                aria-label="Close" 
+                onClick={() => setModalOpen(false)}>
+                  ×
+                  </button>
+                  </div>
+          {
+          error ? 
+          <p className="auth-feedback auth-feedback-error">
+            {error}
+            </p> 
+            : null
+            }
           <form className="auth-page-form" onSubmit={handleSubmit}>
+
           <div className="auth-grid auth-grid-two">
             <div className="form-group">
-              <label className="form-label">Route Name</label>
-              <input className="form-input" value={form.route_name} onChange={(event) => setForm((current) => ({ ...current, route_name: event.target.value }))} required />
+              <label className="form-label">
+                Route Name
+                </label>
+              <input 
+              className="form-input" 
+              value={form.route_name} 
+              onChange={(event) => setForm((current) => ({ ...current, route_name: event.target.value }))} required />
             </div>
             <div className="form-group">
-              <label className="form-label">Location / Station</label>
-              <input className="form-input" value={form.location} onChange={(event) => setForm((current) => ({ ...current, location: event.target.value }))} required />
+              <label className="form-label">
+                Location / Station
+                </label>
+              <input 
+              className="form-input" 
+              value={form.location} 
+              onChange={(event) => setForm((current) => ({ ...current, location: event.target.value }))} required />
             </div>
           </div>
 
           <div className="form-group">
-            <label className="form-label">Terminals</label>
+            <label className="form-label">
+              Terminals
+              </label>
             <div className="stack-list">
               {form.terminals.map((terminal, index) => (
                 <input
@@ -251,10 +362,27 @@ export const RoutesTerminals = () => {
                 />
               ))}
             </div>
-            <button type="button" className="btn btn-outline" onClick={addTerminalInput}>Add Another Terminal</button>
+            <button 
+            type="button" 
+            className="btn btn-outline" 
+            onClick={addTerminalInput}>
+              Add Another Terminal
+              </button>
           </div>
 
-          <div className="dashboard-modal-actions"><button type="button" className="btn btn-outline" onClick={() => setModalOpen(false)}>Cancel</button><button className="btn btn-primary" type="submit">Save Route and Terminals</button></div>
+          <div className="dashboard-modal-actions">
+            <button 
+            type="button" 
+            className="btn btn-outline" 
+            onClick={() => setModalOpen(false)}>
+              Cancel
+              </button>
+              <button 
+              className="btn btn-primary" 
+              type="submit">
+                Save Route and Terminals
+                </button>
+                </div>
           </form>
         </section>
       </div> : null}
@@ -329,51 +457,242 @@ export const ManageFares = () => {
 
   return (
     <div>
-      <h1 className="page-title">Manage Fares</h1>
-      <p className="page-subtitle">Set fares between terminals on your SACCO routes.</p>
-      {error && !modalOpen ? <p className="auth-feedback auth-feedback-error">{error}</p> : null}
+      <h1 className="page-title">
+        Manage Fares
+        </h1>
+      <p className="page-subtitle">
+        Set fares between terminals on your SACCO routes.
+        </p>
+      {
+      error && !modalOpen ? 
+      <p className="auth-feedback auth-feedback-error">
+        {error}
+        </p> 
+        : null
+        }
 
       <section className="card route-directory-panel">
         <div className="route-directory-toolbar">
-          <button className="btn btn-outline route-register-button" onClick={openFareModal} disabled={routes.length === 0}>Register fare</button>
-          <span className="route-count">{filteredFares.length} {filteredFares.length === 1 ? 'fare' : 'fares'}</span>
+          <button 
+          className="btn btn-outline route-register-button" 
+          onClick={openFareModal} 
+          disabled={routes.length === 0}>
+            Register fare
+            </button>
+          <span className="route-count">
+            {filteredFares.length} {filteredFares.length === 1 ? 'fare' : 'fares'}
+            </span>
           <div className="route-search-row">
-            <input className="form-input" aria-label="Search fares" placeholder="Search route or terminal" value={search} onChange={(event) => { setSearch(event.target.value); setPage(0); }} />
-            <span className="route-search-icon" aria-hidden="true">&#128269;</span>
+            <input 
+            className="form-input" 
+            aria-label="Search fares" 
+            placeholder="Search route or terminal" 
+            value={search} 
+            onChange={(event) => { setSearch(event.target.value); setPage(0); }} />
+            <span className="route-search-icon" aria-hidden="true">
+              &#128269;
+              </span>
           </div>
           <div className="route-pagination" aria-label="Fare pages">
-            <button type="button" aria-label="Previous page" disabled={page === 0} onClick={() => setPage((current) => Math.max(0, current - 1))}>‹</button>
-            <span>{page + 1} / {pageCount}</span>
-            <button type="button" aria-label="Next page" disabled={page + 1 >= pageCount} onClick={() => setPage((current) => Math.min(pageCount - 1, current + 1))}>›</button>
+            <button 
+            type="button" 
+            aria-label="Previous page" 
+            disabled={page === 0} 
+            onClick={() => setPage((current) => Math.max(0, current - 1))}>
+              ‹
+              </button>
+            <span>
+              {page + 1} / {pageCount}
+              </span>
+            <button 
+            type="button" 
+            aria-label="Next page" 
+            disabled={page + 1 >= pageCount} 
+            onClick={() => setPage((current) => Math.min(pageCount - 1, current + 1))}>
+              ›
+              </button>
           </div>
         </div>
         <div className="data-table-wrap">
           <table className="data-table route-directory-table">
-            <thead><tr><th>#</th><th>Route</th><th>From terminal</th><th>To terminal</th><th>Standard (KES)</th><th>Peak (KES)</th><th>Off-peak (KES)</th></tr></thead>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Route</th>
+                <th>From terminal</th>
+                <th>To terminal</th>
+                <th>Standard (KES)</th>
+                <th>Peak (KES)</th>
+                <th>Off-peak (KES)</th>
+                </tr>
+                </thead>
             <tbody>
-              {visibleFares.length === 0 ? <tr><td colSpan="7" className="empty-table-cell">{routes.length === 0 ? 'Add routes and terminals before setting fares.' : (fareRows.length === 0 ? 'No fares configured yet.' : 'No fares match your search.')}</td></tr> : null}
-              {visibleFares.map((fare, index) => <tr key={fare.id}><td>{page * pageSize + index + 1}</td><td><strong>{fare.routeName}</strong></td><td>{fare.from_terminal_name}</td><td>{fare.to_terminal_name}</td><td>{fare.amount}</td><td>{fare.peak_amount ?? '-'}</td><td>{fare.off_peak_amount ?? '-'}</td></tr>)}
+              {
+              visibleFares.length === 0 ? 
+              <tr>
+                <td colSpan="7" className="empty-table-cell">
+                  {
+                  routes.length === 0 
+                  ? 'Add routes and terminals before setting fares.' 
+                  : (fareRows.length === 0 ? 'No fares configured yet.' 
+                  : 'No fares match your search.')
+                  }
+                  </td>
+                  </tr> 
+                  : null
+                  }
+              {
+              visibleFares.map((fare, index) => 
+              <tr key={fare.id}>
+                <td>{page * pageSize + index + 1}</td>
+                <td>
+                  <strong>{fare.routeName}</strong>
+                  </td>
+                <td>{fare.from_terminal_name}</td>
+                <td>{fare.to_terminal_name}</td>
+                <td>{fare.amount}</td>
+                <td>{fare.peak_amount ?? '-'}</td>
+                <td>{fare.off_peak_amount ?? '-'}</td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
       </section>
 
-      {modalOpen ? <div className="dashboard-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setModalOpen(false); }}>
-        <section className="dashboard-modal" role="dialog" aria-modal="true" aria-labelledby="fare-modal-title">
-          <div className="dashboard-modal-heading"><div><h2 id="fare-modal-title">Register fare</h2><p className="page-subtitle">Set standard and optional peak fares between two terminals.</p></div><button type="button" className="dashboard-modal-close" aria-label="Close" onClick={() => setModalOpen(false)}>×</button></div>
-          {error ? <p className="auth-feedback auth-feedback-error">{error}</p> : null}
+      {
+      modalOpen ? 
+      <div 
+      className="dashboard-modal-backdrop" 
+      onMouseDown={
+        (event) => { 
+          if (event.target === event.currentTarget) 
+          setModalOpen(false); 
+        }
+        }>
+        <section 
+        className="dashboard-modal" 
+        role="dialog" 
+        aria-modal="true" 
+        aria-labelledby="fare-modal-title">
+          <div className="dashboard-modal-heading"><div>
+            <h2 id="fare-modal-title">
+              Register fare
+              </h2>
+              <p className="page-subtitle">
+                Set standard and optional peak fares between two terminals.
+                </p>
+                </div>
+                <button 
+                type="button" 
+                className="dashboard-modal-close" 
+                aria-label="Close" 
+                onClick={() => setModalOpen(false)}>
+                  ×
+                  </button>
+                  </div>
+          {
+          error ? 
+          <p className="auth-feedback auth-feedback-error">
+            {error}
+            </p> 
+            : null
+            }
           <form className="auth-page-form" onSubmit={handleSaveFare}>
-            <div className="form-group"><label className="form-label">Route</label><select className="form-select" value={selectedRouteId} onChange={(event) => changeRoute(event.target.value)} required>{routes.map((route) => <option key={route.id} value={route.id}>{route.route_name} - {route.location}</option>)}</select></div>
+            <div className="form-group">
+              <label className="form-label">
+                Route
+                </label>
+                <select 
+                className="form-select" 
+                value={selectedRouteId} 
+                onChange={(event) => changeRoute(event.target.value)} required>
+                  {
+                  routes.map((route) => 
+                  <option 
+                  key={route.id} 
+                  value={route.id}>
+                    {route.route_name} - {route.location}
+                    </option>)}
+                    </select>
+                    </div>
             <div className="auth-grid auth-grid-two">
-              <div className="form-group"><label className="form-label">From terminal</label><select className="form-select" value={fareForm.from_terminal_id} onChange={(event) => setFareForm((current) => ({ ...current, from_terminal_id: event.target.value }))} required>{(selectedRoute?.terminals || []).map((terminal) => <option key={terminal.id} value={terminal.id}>{terminal.terminal_name}</option>)}</select></div>
-              <div className="form-group"><label className="form-label">To terminal</label><select className="form-select" value={fareForm.to_terminal_id} onChange={(event) => setFareForm((current) => ({ ...current, to_terminal_id: event.target.value }))} required>{(selectedRoute?.terminals || []).map((terminal) => <option key={terminal.id} value={terminal.id}>{terminal.terminal_name}</option>)}</select></div>
-            </div>
-            <div className="auth-grid auth-grid-two">
-              <div className="form-group"><label className="form-label">Standard fare (KES)</label><input className="form-input" type="number" min="0" step="0.01" placeholder="e.g. 50" value={fareForm.amount} onChange={(event) => setFareForm((current) => ({ ...current, amount: event.target.value }))} required /></div>
-              <div className="form-group"><label className="form-label">Peak fare (KES)</label><input className="form-input" type="number" min="0" step="0.01" placeholder="Optional" value={fareForm.peak_amount} onChange={(event) => setFareForm((current) => ({ ...current, peak_amount: event.target.value }))} /></div>
-            </div>
-            <div className="form-group"><label className="form-label">Off-peak fare (KES)</label><input className="form-input" type="number" min="0" step="0.01" placeholder="Optional" value={fareForm.off_peak_amount} onChange={(event) => setFareForm((current) => ({ ...current, off_peak_amount: event.target.value }))} /><small className="page-subtitle">Peak hours: Mon-Fri 6-9 AM and 5-8 PM. Off-peak applies at other times.</small></div>
-            <div className="dashboard-modal-actions"><button type="button" className="btn btn-outline" onClick={() => setModalOpen(false)}>Cancel</button><button className="btn btn-primary" type="submit">Save fare</button></div>
+              <div className="form-group">
+                <label className="form-label">
+                  From terminal
+                  </label>
+                  <select 
+                  className="form-select" 
+                  value={fareForm.from_terminal_id} 
+                  onChange={
+                    (event) => 
+                    setFareForm((current) => 
+                    (
+                      { ...current, 
+                    from_terminal_id
+                    : event.target.value 
+                    }
+                    ))} required>
+                      {
+                      (selectedRoute?.terminals || [])
+                      .map((terminal) => <option 
+                      key={terminal.id} 
+                      value={terminal.id}>
+                        {terminal.terminal_name}
+                        </option>)}
+                        </select>
+                        </div>
+              <div className="form-group">
+                <label className="form-label">
+                  To terminal
+                  </label>
+                  <select 
+                  className="form-select" 
+                  value={fareForm.to_terminal_id} 
+                  onChange={
+                    (event) => 
+                    setFareForm((current) => 
+                    (
+                      { ...current, to_terminal_id: event.target.value }))
+                    } required>
+                      {
+                      (selectedRoute?.terminals || [])
+                      .map((terminal) => <option 
+                      key={terminal.id} 
+                      value={terminal.id}>
+                        {terminal.terminal_name}
+                        </option>)}
+                        </select>
+                        </div>
+            <div className="form-group">
+              <label className="form-label">
+                Off-peak fare (KES)
+                </label>
+                <input 
+                className="form-input" 
+                type="number" 
+                min="0" 
+                step="0.01" 
+                placeholder="Optional" 
+                value={fareForm.off_peak_amount} 
+                onChange={(event) => setFareForm((current) => ({ ...current, off_peak_amount: event.target.value }))} />
+                <small className="page-subtitle">
+                  Peak hours: Mon-Fri 6-9 AM and 5-8 PM. Off-peak applies at other times.
+                  </small>
+                  </div>
+            <div className="dashboard-modal-actions">
+              <button 
+              type="button" 
+              className="btn btn-outline" 
+              onClick={() => setModalOpen(false)}>
+                Cancel
+                </button>
+                <button 
+                className="btn btn-primary" 
+                type="submit">
+                  Save fare
+                  </button>
+                  </div>
           </form>
         </section>
       </div> : null}
@@ -421,9 +740,19 @@ export const QueueManagement = () => {
 
   return (
     <div>
-      <h1 className="page-title">Queue Management</h1>
-      <p className="page-subtitle">Arrange drivers according to when they notify the SACCO office, assign their route, and mark them left once they depart.</p>
-      {error ? <p className="auth-feedback auth-feedback-error">{error}</p> : null}
+      <h1 className="page-title">
+        Queue Management
+        </h1>
+      <p className="page-subtitle">
+        Arrange drivers according to when they notify the SACCO office, assign their route, and mark them left once they depart.
+        </p>
+      {
+      error ? 
+      <p className="auth-feedback auth-feedback-error">
+        {error}
+        </p> 
+        : null
+        }
 
       <div className="card" style={{ padding: 0 }}>
         <div className="data-table-wrap">
@@ -464,13 +793,20 @@ export const QueueManagement = () => {
                       ))}
                     </select>
                   </td>
-                  <td><StatusBadge value={entry.status} /></td>
+                  <td>
+                    <StatusBadge value={entry.status} />
+                    </td>
                   <td>
                     <div className="table-actions">
-                      <button className="btn btn-primary action-btn" onClick={() => handleDispatch(entry.id)} disabled={!assignedRoutes[entry.id]}>
+                      <button 
+                      className="btn btn-primary action-btn" 
+                      onClick={() => handleDispatch(entry.id)} 
+                      disabled={!assignedRoutes[entry.id]}>
                         Dispatch
                       </button>
-                      <button className="btn btn-outline action-btn" onClick={() => handleLeft(entry.id)}>
+                      <button 
+                      className="btn btn-outline action-btn" 
+                      onClick={() => handleLeft(entry.id)}>
                         Mark Left
                       </button>
                     </div>
@@ -525,16 +861,30 @@ export const SchoolAssignments = () => {
 
   return (
     <div>
-      <h1 className="page-title">School Transportation</h1>
-      <p className="page-subtitle">Receive vehicle requests from school admins and send back a prepared list of SACCO drivers with their contact and plate details.</p>
-      {error ? <p className="auth-feedback auth-feedback-error">{error}</p> : null}
+      <h1 className="page-title">
+        School Transportation
+        </h1>
+      <p className="page-subtitle">
+        Receive vehicle requests from school admins and send back a prepared list of SACCO drivers with their contact and plate details.
+        </p>
+      {
+      error ? 
+      <p className="auth-feedback auth-feedback-error">
+        {error}
+        </p> 
+        : null
+        }
 
       <div className="card-grid">
         {requests.length === 0 ? (
           <div className="card">
-            <p className="page-subtitle">No school transport requests available yet.</p>
+            <p className="page-subtitle">
+              No school transport requests available yet.
+              </p>
           </div>
-        ) : null}
+        ) 
+        : null
+        }
 
         {requests.map((request) => (
           <div key={request.id} className="card">
@@ -542,24 +892,39 @@ export const SchoolAssignments = () => {
               <h3>{request.school_name}</h3>
               <StatusBadge value={request.status} />
             </div>
-            <p><strong>Location:</strong> {request.location}</p>
-            <p><strong>Requested Vehicles:</strong> {request.requested_vehicles}</p>
-            <p className="page-subtitle">{request.notes || 'No additional notes provided.'}</p>
+            <p>
+              <strong>Location:</strong> 
+              {request.location}
+              </p>
+            <p>
+              <strong>Requested Vehicles:</strong> 
+              {request.requested_vehicles}
+              </p>
+            <p className="page-subtitle">
+              {request.notes || 'No additional notes provided.'}
+              </p>
 
             <div className="stack-list" style={{ marginTop: '1rem' }}>
               {drivers.map((driver) => (
-                <label key={`${request.id}-${driver.id}`} className="stack-item checkbox-row">
+                <label 
+                key={`${request.id}-${driver.id}`} 
+                className="stack-item checkbox-row">
                   <input
                     type="checkbox"
                     checked={(selectedDrivers[request.id] || []).includes(driver.id)}
                     onChange={() => toggleDriver(request.id, driver.id)}
                   />
-                  <span>{driver.name} | {driver.phone} | {driver.number_plate}</span>
+                  <span>
+                    {driver.name} | {driver.phone} | {driver.number_plate}
+                    </span>
                 </label>
               ))}
             </div>
 
-            <button className="btn btn-primary" style={{ marginTop: '1rem' }} onClick={() => handleAssign(request.id)}>
+            <button 
+            className="btn btn-primary" 
+            style={{ marginTop: '1rem' }} 
+            onClick={() => handleAssign(request.id)}>
               Send Driver List to School Admin
             </button>
 
@@ -620,17 +985,53 @@ export const ComplaintsAdmin = () => {
 
   return (
     <div>
-      <h1 className="page-title">Route Complaints</h1>
-      <p className="page-subtitle">Only complaints directed to your route are displayed here. Responses are saved and sent to the passenger's available contact details.</p>
-      {error ? <p className="auth-feedback auth-feedback-error">{error}</p> : null}
-      {notice ? <p className="auth-feedback" role="status">{notice}</p> : null}
+      <h1 className="page-title">
+        Route Complaints
+        </h1>
+      <p className="page-subtitle">
+        Only complaints directed to your route are displayed here. Responses are saved and sent to the passenger's available contact details.
+        </p>
+      {
+      error ? 
+      <p className="auth-feedback auth-feedback-error">
+        {error}
+        </p> 
+        : null
+        }
+      {
+      notice ? 
+      <p className="auth-feedback" role="status">
+        {notice}
+        </p> 
+        : null
+        }
 
       <div className="card" style={{ padding: 0 }}>
         <div className="data-table-wrap">
           <table className="data-table">
-            <thead><tr><th>Complaint</th><th>Route</th><th>Passenger contact</th><th>Message</th><th>Status</th><th>Response</th><th>Action</th></tr></thead>
+            <thead>
+              <tr>
+                <th>Complaint</th>
+                <th>Route</th>
+                <th>Passenger contact</th>
+                <th>Message</th>
+                <th>Status</th>
+                <th>Response</th>
+                <th>Action</th>
+              </tr>
+            </thead>
             <tbody>
-              {complaints.length === 0 ? <tr><td colSpan="7" className="empty-table-cell">No complaints for your route yet.</td></tr> : null}
+              {
+              complaints.length === 0 ? 
+              <tr>
+                <td 
+                colSpan="7" 
+                className="empty-table-cell">
+                  No complaints for your route yet.
+                  </td>
+                  </tr> 
+                  : null
+                  }
               {complaints.map((complaint) => {
                 const complaintKey = `${complaint.source_table}-${complaint.id}`;
                 return <tr key={complaintKey}>
@@ -640,9 +1041,20 @@ export const ComplaintsAdmin = () => {
                   <td style={{ minWidth: '220px', whiteSpace: 'normal' }}>{complaint.message}</td>
                   <td><StatusBadge value={complaint.status} /></td>
                   <td style={{ minWidth: '250px' }}>
-                    <textarea className="form-input complaint-box" placeholder="Type your direct response to the passenger here..." value={responses[complaintKey] ?? complaint.response_message ?? ''} onChange={(event) => setResponses((current) => ({ ...current, [complaintKey]: event.target.value }))} rows="3" />
+                    <textarea 
+                    className="form-input complaint-box" 
+                    placeholder="Type your direct response to the passenger here..." 
+                    value={responses[complaintKey] ?? complaint.response_message ?? ''} 
+                    onChange={(event) => setResponses((current) => ({ ...current, [complaintKey]: event.target.value }))} 
+                    rows="3" />
                   </td>
-                  <td><button className="btn btn-primary action-btn" onClick={() => handleRespond(complaint.id, complaint.source_table, complaintKey)}>Send Response</button></td>
+                  <td>
+                    <button 
+                    className="btn btn-primary action-btn" 
+                    onClick={() => handleRespond(complaint.id, complaint.source_table, complaintKey)}>
+                      Send Response
+                      </button>
+                      </td>
                 </tr>;
               })}
             </tbody>
@@ -693,28 +1105,70 @@ export const RevenueReport = () => {
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
         <div>
-          <h1 className="page-title">Revenue Report</h1>
-          <p className="page-subtitle">Revenue breakdown for {report?.sacco_name} - Period: {report?.period}.</p>
+          <h1 className="page-title">
+            Revenue Report
+            </h1>
+          <p className="page-subtitle">
+            Revenue breakdown for {report?.sacco_name} - Period: {report?.period}.
+            </p>
         </div>
         <div style={{ display: 'flex', gap: '1rem' }}>
-          <select className="form-select" value={month} onChange={(e) => setMonth(e.target.value)} style={{ width: 'auto' }}>
+          <select 
+          className="form-select" 
+          value={month} 
+          onChange={(e) => setMonth(e.target.value)} 
+          style={{ width: 'auto' }}>
             {Array.from({ length: 12 }, (_, i) => (
-              <option key={i + 1} value={i + 1}>{new Date(0, i).toLocaleString('en', { month: 'long' })}</option>
+              <option 
+              key={i + 1} 
+              value={i + 1}>
+                {new Date(0, i).toLocaleString('en', { month: 'long' })}
+                </option>
             ))}
           </select>
-          <select className="form-select" value={year} onChange={(e) => setYear(e.target.value)} style={{ width: 'auto' }}>
-            {[2024, 2025, 2026].map(y => <option key={y} value={y}>{y}</option>)}
+          <select 
+          className="form-select" 
+          value={year} 
+          onChange={(e) => setYear(e.target.value)} style={{ width: 'auto' }}>
+            {[2024, 2025, 2026].map(y => 
+            <option 
+            key={y} 
+            value={y}>
+              {y}
+              </option>)}
           </select>
-          <button className="btn btn-secondary" onClick={() => exportToCSV()} style={{ width: 'auto' }}>Export CSV</button>
-          <button className="btn btn-primary" onClick={() => window.print()} style={{ width: 'auto' }}>Print Report</button>
+          <button 
+          className="btn btn-secondary" 
+          onClick={() => exportToCSV()} 
+          style={{ width: 'auto' }}>
+            Export CSV
+            </button>
+          <button 
+          className="btn btn-primary" 
+          onClick={() => window.print()} 
+          style={{ width: 'auto' }}>
+            Print Report
+            </button>
         </div>
       </div>
 
-      {error && <p className="auth-feedback auth-feedback-error">{error}</p>}
-      {loading ? <p className="page-subtitle">Loading report data...</p> : (
+      {
+      error && 
+      <p className="auth-feedback auth-feedback-error">
+        {error}
+        </p>
+        }
+      {
+      loading ? 
+      <p className="page-subtitle">
+        Loading report data...
+        </p> 
+        : (
         <>
           <div className="card" style={{ marginBottom: '2rem', background: 'var(--color-brand)', color: 'white' }}>
-            <h3 style={{ opacity: 0.9 }}>Total SACCO Revenue</h3>
+            <h3 style={{ opacity: 0.9 }}>
+              Total SACCO Revenue
+              </h3>
             <h1 style={{ fontSize: '2.5rem', margin: '0.5rem 0' }}>KES {report?.total_revenue?.toLocaleString()}</h1>
           </div>
 

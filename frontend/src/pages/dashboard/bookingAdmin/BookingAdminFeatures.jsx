@@ -1,7 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { fetchBookingComplaints, respondToBookingComplaint, fetchBookingManifestReport, fetchBookingRoutes, createBookingRoute, fetchBookingDrivers, approveBookingDriver } from '../../../services/bookingAdminApi';
+import { 
+  fetchBookingComplaints, 
+  respondToBookingComplaint, 
+  fetchBookingManifestReport, 
+  fetchBookingRoutes, 
+  createBookingRoute, 
+  fetchBookingDrivers, 
+  approveBookingDriver 
+} from '../../../services/bookingAdminApi';
 
-// === 1. Approve Booking Drivers Component ===
 export const ApproveBookingDrivers = () => {
   const [drivers, setDrivers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -45,33 +52,114 @@ export const ApproveBookingDrivers = () => {
 
   return (
     <div>
-      <h1 className="page-title">Approve Booking Drivers</h1>
-      <p className="page-subtitle">Review drivers registered with the same booking service name as your account.</p>
-      {error && <p role="alert" className="auth-feedback auth-feedback-error">{error}</p>}
+      <h1 className="page-title">
+        Approve Booking Drivers
+        </h1>
+      <p className="page-subtitle">
+        Review drivers registered with the same booking service name as your account.
+        </p>
+      {
+      error && 
+      <p role="alert" className="auth-feedback auth-feedback-error">
+        {error}
+        </p>}
       <section className="card route-directory-panel">
         <div className="route-directory-toolbar route-directory-toolbar-no-action">
-          <span className="route-count">{filteredDrivers.length} {filteredDrivers.length === 1 ? 'driver' : 'drivers'}</span>
-          <div className="route-search-row"><input className="form-input" aria-label="Search booking drivers" placeholder="Search name, plate or contact" value={search} onChange={(event) => { setSearch(event.target.value); setPage(0); }} /><span className="route-search-icon" aria-hidden="true">&#128269;</span></div>
-          <div className="route-pagination" aria-label="Driver pages"><button type="button" aria-label="Previous page" disabled={page === 0} onClick={() => setPage((current) => Math.max(0, current - 1))}>&lsaquo;</button><span>{page + 1} / {pageCount}</span><button type="button" aria-label="Next page" disabled={page + 1 >= pageCount} onClick={() => setPage((current) => Math.min(pageCount - 1, current + 1))}>&rsaquo;</button></div>
+          <span className="route-count">
+            {filteredDrivers.length} {filteredDrivers.length === 1 ? 'driver' : 'drivers'}
+            </span>
+          <div className="route-search-row">
+            <input 
+            className="form-input" 
+            aria-label="Search booking drivers" 
+            placeholder="Search name, plate or contact" 
+            value={search} 
+            onChange={(event) => { setSearch(event.target.value); setPage(0); }} />
+            <span className="route-search-icon" aria-hidden="true">
+              &#128269;
+              </span>
+              </div>
+          <div className="route-pagination" aria-label="Driver pages">
+            <button 
+            type="button" 
+            aria-label="Previous page" 
+            disabled={page === 0} 
+            onClick={() => setPage((current) => Math.max(0, current - 1))}>
+              &lsaquo;
+              </button>
+              <span>
+                {page + 1} / {pageCount}
+                </span>
+                <button 
+                type="button" 
+                aria-label="Next page" 
+                disabled={page + 1 >= pageCount} 
+                onClick={() => setPage((current) => Math.min(pageCount - 1, current + 1))}>
+                  &rsaquo;
+                  </button>
+                  </div>
         </div>
-        <div className="data-table-wrap"><table className="data-table route-directory-table">
-          <thead><tr><th>#</th><th>Driver</th><th>Phone</th><th>Email</th><th>Number plate</th><th>Bus capacity</th><th>Status</th><th>Action</th></tr></thead>
+        <div className="data-table-wrap">
+          <table className="data-table route-directory-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Driver</th>
+              <th>Phone</th>
+              <th>Email</th>
+              <th>Number plate</th>
+              <th>Bus capacity</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
           <tbody>
-            {loading && <tr><td colSpan="8" className="empty-table-cell">Loading drivers from the backend...</td></tr>}
-            {!loading && visibleDrivers.length === 0 && <tr><td colSpan="8" className="empty-table-cell">{drivers.length ? 'No drivers match your search.' : 'No drivers registered under your booking company yet.'}</td></tr>}
-            {!loading && visibleDrivers.map((driver, index) => <tr key={driver.id}>
-              <td>{page * pageSize + index + 1}</td><td><strong>{driver.name}</strong></td><td>{driver.phone || '-'}</td><td>{driver.email || '-'}</td><td>{driver.number_plate || '-'}</td><td>{driver.bus_capacity ?? '-'}</td>
-              <td><span className={`role-chip ${driver.status === 'pending_approval' ? 'passive' : ''}`}>{driver.status === 'pending_approval' ? 'Pending approval' : driver.status}</span></td>
-              <td>{driver.status === 'pending_approval' ? <button type="button" className="btn btn-primary action-btn" disabled={approvingDriverId === driver.id} onClick={() => handleApprove(driver.id)}>{approvingDriverId === driver.id ? 'Approving...' : 'Approve'}</button> : <span className="table-success-text">Approved</span>}</td>
+            {
+            loading && 
+            <tr>
+              <td colSpan="8" className="empty-table-cell">
+                Loading drivers from the backend...
+                </td>
+                </tr>
+                }
+            {!loading && visibleDrivers.length === 0 && 
+            <tr>
+              <td colSpan="8" className="empty-table-cell">
+                {drivers.length ? 'No drivers match your search.' : 'No drivers registered under your booking company yet.'}
+              </td>
+            </tr>
+          }
+          {!loading && visibleDrivers.map((driver, index) => 
+          <tr key={driver.id}>
+              <td>{page * pageSize + index + 1}</td>
+              <td><strong>{driver.name}</strong></td>
+              <td>{driver.phone || '-'}</td>
+              <td>{driver.email || '-'}</td>
+              <td>{driver.number_plate || '-'}</td>
+              <td>{driver.bus_capacity ?? '-'}</td>
+              <td>
+                <span className={`role-chip ${driver.status === 'pending_approval' ? 'passive' : ''}`}>
+                  {driver.status === 'pending_approval' ? 'Pending approval' : driver.status}
+                  </span>
+                  </td>
+              <td>
+                {driver.status === 'pending_approval' ? 
+                <button 
+                type="button" 
+                className="btn btn-primary action-btn" 
+                disabled={approvingDriverId === driver.id} 
+                onClick={() => handleApprove(driver.id)}>{approvingDriverId === driver.id ? 'Approving...' : 'Approve'}
+                </button> : <span className="table-success-text">Approved</span>}</td>
             </tr>)}
           </tbody>
-        </table></div>
+        </table>
+        </div>
       </section>
     </div>
   );
 };
 
-// === 2. Upload Routes Component ===
 export const UploadRoutes = () => {
   const [routes, setRoutes] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -134,44 +222,194 @@ export const UploadRoutes = () => {
 
   return (
     <div>
-      <h1 className="page-title">Routes and Terminals</h1>
-      <p className="page-subtitle">Register booking service routes with their departure, destination and fare. These records are separate from SACCO and school routes.</p>
+      <h1 className="page-title">
+        Routes and Terminals
+        </h1>
+      <p className="page-subtitle">
+        Register booking service routes with their departure, destination and fare. These records are separate from SACCO and school routes.
+        </p>
       <section className="card route-directory-panel">
         <div className="route-directory-toolbar">
-          <button type="button" className="btn btn-outline route-register-button" onClick={() => { setError(''); setModalOpen(true); }}>Register route</button>
-          <span className="route-count">{filteredRoutes.length} {filteredRoutes.length === 1 ? 'route' : 'routes'}</span>
+          <button 
+          type="button" 
+          className="btn btn-outline route-register-button" 
+          onClick={() => { setError(''); setModalOpen(true); }}>
+            Register route
+            </button>
+          <span className="route-count">
+            {filteredRoutes.length} {filteredRoutes.length === 1 ? 'route' : 'routes'}
+            </span>
           <div className="route-search-row">
-            <input className="form-input" aria-label="Search booking routes" placeholder="Search route, departure or destination" value={search} onChange={(event) => { setSearch(event.target.value); setPage(0); }} />
-            <span className="route-search-icon" aria-hidden="true">&#128269;</span>
+            <input 
+            className="form-input" 
+            aria-label="Search booking routes" 
+            placeholder="Search route, departure or destination" 
+            value={search} 
+            onChange={(event) => { setSearch(event.target.value); setPage(0); }} 
+            />
+            <span className="route-search-icon" aria-hidden="true">
+              &#128269;
+              </span>
           </div>
           <div className="route-pagination" aria-label="Route pages">
-            <button type="button" aria-label="Previous page" disabled={page === 0} onClick={() => setPage((current) => Math.max(0, current - 1))}>&lsaquo;</button>
+            <button 
+            type="button" 
+            aria-label="Previous page" 
+            disabled={page === 0} 
+            onClick={() => setPage((current) => Math.max(0, current - 1))}>
+              &lsaquo;
+              </button>
             <span>{page + 1} / {pageCount}</span>
-            <button type="button" aria-label="Next page" disabled={page + 1 >= pageCount} onClick={() => setPage((current) => Math.min(pageCount - 1, current + 1))}>&rsaquo;</button>
+            <button 
+            type="button" 
+            aria-label="Next page" 
+            disabled={page + 1 >= pageCount} 
+            onClick={() => setPage((current) => Math.min(pageCount - 1, current + 1))}>
+              &rsaquo;
+              </button>
           </div>
         </div>
-        {error && !modalOpen && <p role="alert" className="auth-feedback auth-feedback-error" style={{ margin: '0 22px 14px' }}>{error}</p>}
+        {
+        error && !modalOpen && 
+        <p role="alert" className="auth-feedback auth-feedback-error" style={{ margin: '0 22px 14px' }}>
+          {error}
+          </p>
+          }
         <div className="data-table-wrap">
           <table className="data-table route-directory-table">
-          <thead><tr><th>#</th><th>Route</th><th>Departure</th><th>Destination</th><th>Fare (KES)</th></tr></thead>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Route</th>
+              <th>Departure</th>
+              <th>Destination</th>
+              <th>Fare (KES)</th>
+            </tr>
+          </thead>
           <tbody>
-            {loading ? <tr><td colSpan="5" className="empty-table-cell">Loading routes...</td></tr> : visibleRoutes.length ? visibleRoutes.map((route, index) => <tr key={route.id}><td>{page * pageSize + index + 1}</td><td><strong>{route.displayName}</strong></td><td>{route.departure}</td><td>{route.destination}</td><td>{route.fare === undefined || route.fare === null ? 'Not set' : Number(route.fare).toLocaleString()}</td></tr>) : <tr><td colSpan="5" className="empty-table-cell">{routes.length ? 'No routes match your search.' : 'No routes have been registered yet.'}</td></tr>}
+            {
+            loading ? 
+            <tr>
+              <td colSpan="5" className="empty-table-cell">Loading routes...</td>
+              </tr> 
+              : visibleRoutes.length ? visibleRoutes.map((route, index) => 
+              <tr key={route.id}>
+                <td>{page * pageSize + index + 1}</td>
+                <td>
+                  <strong>{route.displayName}</strong>
+                  </td>
+                  <td>{route.departure}</td>
+                  <td>{route.destination}</td>
+                  <td>{route.fare === undefined || route.fare === null ? 'Not set' : Number(route.fare).toLocaleString()}</td>
+                  </tr>
+                ) 
+                : <tr>
+                  <td colSpan="5" className="empty-table-cell">
+                    {routes.length ? 'No routes match your search.' : 'No routes have been registered yet.'}
+                    </td>
+                    </tr>
+                    }
           </tbody>
           </table>
         </div>
       </section>
-      {modalOpen && <div className="dashboard-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget && !saving) setModalOpen(false); }}>
-        <section className="dashboard-modal" role="dialog" aria-modal="true" aria-labelledby="booking-route-modal-title">
-          <div className="dashboard-modal-heading"><div><h2 id="booking-route-modal-title">Register booking route</h2><p className="page-subtitle">Enter the booking route details and passenger fare.</p></div><button type="button" className="dashboard-modal-close" aria-label="Close" onClick={() => setModalOpen(false)} disabled={saving}>&times;</button></div>
-          {error && <p role="alert" className="page-subtitle" style={{ color: 'var(--color-danger)' }}>{error}</p>}
+      {
+      modalOpen && 
+      <div className="dashboard-modal-backdrop" 
+      onMouseDown={(event) => { if (event.target === event.currentTarget && !saving) setModalOpen(false); }}>
+        <section 
+        className="dashboard-modal" 
+        role="dialog" 
+        aria-modal="true" 
+        aria-labelledby="booking-route-modal-title">
+          <div className="dashboard-modal-heading"><div>
+            <h2 id="booking-route-modal-title">
+              Register booking route
+              </h2>
+              <p className="page-subtitle">
+                Enter the booking route details and passenger fare.
+                </p>
+                </div>
+                <button 
+                type="button" 
+                className="dashboard-modal-close" 
+                aria-label="Close" 
+                onClick={() => setModalOpen(false)} disabled={saving}>
+                  &times;
+                  </button>
+                  </div>
+          {
+          error && 
+          <p role="alert" 
+          className="page-subtitle" 
+          style={{ color: 'var(--color-danger)' }}>
+            {error}
+            </p>
+            }
           <form className="auth-page-form" onSubmit={submitRoute}>
-            <div className="form-group"><label className="form-label" htmlFor="booking-route-name">Route name</label><input id="booking-route-name" className="form-input" maxLength="255" required value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} /></div>
+            <div className="form-group">
+              <label className="form-label" 
+              htmlFor="booking-route-name">
+                Route name
+                </label>
+                <input 
+                id="booking-route-name" 
+                className="form-input" 
+                maxLength="255" 
+                required value={form.name} 
+                onChange={(event) => setForm({ ...form, name: event.target.value })} />
+                </div>
             <div className="auth-grid auth-grid-two">
-              <div className="form-group"><label className="form-label" htmlFor="booking-route-departure">Departure terminal</label><input id="booking-route-departure" className="form-input" maxLength="255" required value={form.departure} onChange={(event) => setForm({ ...form, departure: event.target.value })} /></div>
-              <div className="form-group"><label className="form-label" htmlFor="booking-route-destination">Destination terminal</label><input id="booking-route-destination" className="form-input" maxLength="255" required value={form.destination} onChange={(event) => setForm({ ...form, destination: event.target.value })} /></div>
+              <div className="form-group">
+                <label className="form-label" htmlFor="booking-route-departure">
+                  Departure terminal
+                  </label>
+                  <input 
+                  id="booking-route-departure" 
+                  className="form-input" 
+                  maxLength="255" 
+                  required value={form.departure} 
+                  onChange={(event) => setForm({ ...form, departure: event.target.value })} />
+                  </div>
+              <div className="form-group">
+                <label className="form-label" htmlFor="booking-route-destination">
+                  Destination terminal
+                  </label>
+                  <input 
+                  id="booking-route-destination" 
+                  className="form-input" 
+                  maxLength="255" 
+                  required value={form.destination} 
+                  onChange={(event) => setForm({ ...form, destination: event.target.value })} />
+                  </div>
             </div>
-            <div className="form-group"><label className="form-label" htmlFor="booking-route-fare">Fare (KES)</label><input id="booking-route-fare" className="form-input" type="number" min="0" step="0.01" required value={form.fare} onChange={(event) => setForm({ ...form, fare: event.target.value })} /></div>
-            <div className="dashboard-modal-actions"><button type="button" className="btn btn-outline" onClick={() => setModalOpen(false)} disabled={saving}>Cancel</button><button type="submit" className="btn btn-primary" disabled={saving}>{saving ? 'Saving...' : 'Save booking route'}</button></div>
+            <div className="form-group">
+              <label className="form-label" htmlFor="booking-route-fare">
+                Fare (KES)
+                </label>
+                <input 
+                id="booking-route-fare" 
+                className="form-input" 
+                type="number"
+                min="0" 
+                step="0.01" 
+                required value={form.fare} 
+                onChange={(event) => setForm({ ...form, fare: event.target.value })} />
+                </div>
+            <div className="dashboard-modal-actions">
+              <button 
+              type="button" 
+              className="btn btn-outline" 
+              onClick={() => setModalOpen(false)} disabled={saving}>
+                Cancel
+                </button>
+                <button 
+                type="submit" 
+                className="btn btn-primary" 
+                disabled={saving}>
+                  {saving ? 'Saving...' : 'Save booking route'}
+                  </button>
+                  </div>
           </form>
         </section>
       </div>}
@@ -180,13 +418,33 @@ export const UploadRoutes = () => {
 };
 export const BusAvailability = () => (
   <div>
-    <h1 className="page-title">Bus Availability</h1>
-    <p className="page-subtitle">Bus schedules and seat availability will appear here when the booking backend provides persisted availability data.</p>
+    <h1 className="page-title">
+      Bus Availability
+      </h1>
+    <p className="page-subtitle">
+      Bus schedules and seat availability will appear here when the booking backend provides persisted availability data.
+      </p>
     <section className="card route-directory-panel">
-      <div className="data-table-wrap"><table className="data-table route-directory-table">
-        <thead><tr><th>#</th><th>Route</th><th>Departure point</th><th>Driver</th><th>Departure time</th><th>Seats available</th></tr></thead>
-        <tbody><tr><td colSpan="6" className="empty-table-cell">No persisted bus availability records are available.</td></tr></tbody>
-      </table></div>
+      <div className="data-table-wrap">
+        <table className="data-table route-directory-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Route</th>
+            <th>Departure point</th>
+            <th>Driver</th>
+            <th>Departure time</th>
+            <th>Seats available</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colSpan="6" className="empty-table-cell">
+              No persisted bus availability records are available.
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </section>
   </div>
 );
@@ -253,20 +511,103 @@ export const BookingComplaints = () => {
           <div className="route-pagination" aria-label="Complaint pages"><button type="button" aria-label="Previous page" disabled={page === 0} onClick={() => setPage((current) => Math.max(0, current - 1))}>&lsaquo;</button><span>{page + 1} / {pageCount}</span><button type="button" aria-label="Next page" disabled={page + 1 >= pageCount} onClick={() => setPage((current) => Math.min(pageCount - 1, current + 1))}>&rsaquo;</button></div>
         </div>
         <div className="data-table-wrap"><table className="data-table route-directory-table">
-          <thead><tr><th>#</th><th>Passenger</th><th>Route</th><th>Complaint</th><th>Submitted</th><th>Status</th><th>Response</th><th>Action</th></tr></thead>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Passenger</th>
+              <th>Route</th>
+              <th>Complaint</th>
+              <th>Submitted</th>
+              <th>Status</th>
+              <th>Response</th>
+              <th>Action</th>
+            </tr>
+          </thead>
           <tbody>
-            {loading && <tr><td colSpan="8" className="empty-table-cell">Loading complaints...</td></tr>}
-            {!loading && visibleComplaints.length === 0 && <tr><td colSpan="8" className="empty-table-cell">{complaints.length ? 'No complaints match your search.' : 'No complaints found for your company.'}</td></tr>}
-            {!loading && visibleComplaints.map((complaint, index) => <tr key={complaint.id}><td>{page * pageSize + index + 1}</td><td>{complaint.passenger_phone || complaint.passenger_email || 'Unknown'}</td><td>{complaint.route_name || '—'}</td><td style={{ minWidth: '240px', whiteSpace: 'normal' }}>{complaint.message}</td><td>{complaint.created_at ? new Date(complaint.created_at).toLocaleString() : '—'}</td><td><span className={`role-chip ${complaint.status === 'open' ? 'passive' : ''}`}>{complaint.status}</span></td><td style={{ minWidth: '200px', whiteSpace: 'normal' }}>{complaint.response_message || '—'}</td><td>{complaint.status === 'open' ? <button className="btn btn-primary action-btn" onClick={() => { setError(''); setSelectedComplaintId(complaint.id); }}>Respond</button> : <span className="table-success-text">Resolved</span>}</td></tr>)}
+            {
+            loading && 
+            <tr>
+              <td colSpan="8" className="empty-table-cell">
+                Loading complaints...
+                </td>
+                </tr>
+                }
+            {
+            !loading && visibleComplaints.length === 0 && 
+            <tr>
+              <td colSpan="8" className="empty-table-cell">
+                {complaints.length ? 'No complaints match your search.' : 'No complaints found for your company.'}
+                </td>
+                </tr>
+                }
+            {
+            !loading && visibleComplaints.map((complaint, index) => 
+            <tr key={complaint.id}>
+              <td>
+                {page * pageSize + index + 1}
+                </td>
+                <td>{complaint.passenger_phone || complaint.passenger_email || 'Unknown'}</td>
+                <td>{complaint.route_name || '—'}</td>
+                <td style={{ minWidth: '240px', whiteSpace: 'normal' }}>{complaint.message}</td>
+                <td>{complaint.created_at ? new Date(complaint.created_at).toLocaleString() : '—'}</td>
+                <td>
+                  <span className={`role-chip ${complaint.status === 'open' ? 'passive' : ''}`}>{complaint.status}</span>
+                </td>
+                <td style={{ minWidth: '200px', whiteSpace: 'normal' }}>{complaint.response_message || '—'}</td>
+                <td>
+                  {complaint.status === 'open' ? (
+                    <button 
+                    className="btn btn-primary action-btn" 
+                    onClick={() => { setError(''); setSelectedComplaintId(complaint.id); }}>
+                      Respond
+                    </button>
+                  ) : (
+                    <span className="table-success-text">Resolved</span>
+                  )}
+                </td>
+              </tr>
+            )}
           </tbody>
         </table></div>
       </section>
-      {selectedComplaint ? <div className="dashboard-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedComplaintId(null); }}><section className="dashboard-modal" role="dialog" aria-modal="true" aria-labelledby="booking-complaint-modal-title">
-        <div className="dashboard-modal-heading"><div><h2 id="booking-complaint-modal-title">Respond to complaint</h2><p className="page-subtitle">Passenger: {selectedComplaint.passenger_phone || selectedComplaint.passenger_email} | Route: {selectedComplaint.route_name}</p></div><button type="button" className="dashboard-modal-close" aria-label="Close" onClick={() => setSelectedComplaintId(null)}>×</button></div>
+      {
+      selectedComplaint ? 
+      <div className="dashboard-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedComplaintId(null); }}><section className="dashboard-modal" role="dialog" aria-modal="true" aria-labelledby="booking-complaint-modal-title">
+        <div className="dashboard-modal-heading"><div>
+          <h2 id="booking-complaint-modal-title">
+            Respond to complaint
+            </h2>
+            <p className="page-subtitle">
+              Passenger: {selectedComplaint.passenger_phone || selectedComplaint.passenger_email} | Route: {selectedComplaint.route_name}
+              </p>
+              </div>
+              <button 
+              type="button" 
+              className="dashboard-modal-close" 
+              aria-label="Close" 
+              onClick={() => setSelectedComplaintId(null)}>
+                ×
+                </button>
+                </div>
         <div className="stack-item" style={{ marginBottom: '1rem', whiteSpace: 'pre-wrap' }}>{selectedComplaint.message}</div>
-        {error ? <p className="auth-feedback auth-feedback-error">{error}</p> : null}
-        <form className="auth-page-form" onSubmit={handleRespond}><div className="form-group"><label className="form-label">Resolution</label><textarea className="form-input" rows="4" placeholder="Write your resolution..." value={responses[selectedComplaintId] || ''} onChange={(event) => setResponses((current) => ({ ...current, [selectedComplaintId]: event.target.value }))} required /></div><div className="dashboard-modal-actions"><button type="button" className="btn btn-outline" onClick={() => setSelectedComplaintId(null)}>Cancel</button><button type="submit" className="btn btn-primary">Send resolution</button></div></form>
-      </section></div> : null}
+        {error ? 
+        <p className="auth-feedback auth-feedback-error">{error}</p> 
+        : null
+        }
+        <form className="auth-page-form" onSubmit={handleRespond}>
+          <div className="form-group">
+            <label className="form-label">
+              Resolution
+              </label>
+              <textarea 
+              className="form-input" 
+              rows="4" 
+              placeholder="Write your resolution..." 
+              value={responses[selectedComplaintId] || ''} 
+              onChange={(event) => setResponses((current) => ({ ...current, [selectedComplaintId]: event.target.value }))} required /></div><div className="dashboard-modal-actions"><button type="button" className="btn btn-outline" onClick={() => setSelectedComplaintId(null)}>Cancel</button><button type="submit" className="btn btn-primary">Send resolution</button></div></form>
+      </section>
+      </div>
+       : null}
     </div>
   );
 };
@@ -312,25 +653,59 @@ export const ManifestReport = () => {
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
         <div>
-          <h1 className="page-title">Passenger Manifest Report</h1>
-          <p className="page-subtitle">Trip manifest for {report?.company_name} - Period: {report?.period}.</p>
+          <h1 className="page-title">
+            Passenger Manifest Report
+            </h1>
+          <p className="page-subtitle">
+            Trip manifest for {report?.company_name} - Period: {report?.period}.
+            </p>
         </div>
         <div style={{ display: 'flex', gap: '1rem' }}>
-          <select className="form-select" value={month} onChange={(e) => setMonth(e.target.value)} style={{ width: 'auto' }}>
+          <select 
+          className="form-select" 
+          value={month} 
+          onChange={(e) => setMonth(e.target.value)} 
+          style={{ width: 'auto' }}>
             {Array.from({ length: 12 }, (_, i) => (
-              <option key={i + 1} value={i + 1}>{new Date(0, i).toLocaleString('en', { month: 'long' })}</option>
+              <option key={i + 1} value={i + 1}>
+                {new Date(0, i).toLocaleString('en', { month: 'long' })}
+                </option>
             ))}
           </select>
-          <select className="form-select" value={year} onChange={(e) => setYear(e.target.value)} style={{ width: 'auto' }}>
+          <select 
+          className="form-select" 
+          value={year} 
+          onChange={(e) => setYear(e.target.value)} 
+          style={{ width: 'auto' }}>
             {[2024, 2025, 2026].map(y => <option key={y} value={y}>{y}</option>)}
           </select>
-          <button className="btn btn-secondary" onClick={() => exportToCSV()} style={{ width: 'auto' }}>Export CSV</button>
-          <button className="btn btn-primary" onClick={() => window.print()} style={{ width: 'auto' }}>Print Manifest</button>
+          <button 
+          className="btn btn-secondary" 
+          onClick={() => exportToCSV()} 
+          style={{ width: 'auto' }}>
+            Export CSV
+            </button>
+          <button 
+          className="btn btn-primary" 
+          onClick={() => window.print()} 
+          style={{ width: 'auto' }}>
+            Print Manifest
+            </button>
         </div>
       </div>
 
-      {error && <p className="auth-feedback auth-feedback-error">{error}</p>}
-      {loading ? <p className="page-subtitle">Loading manifest data...</p> : (
+      {
+      error && 
+      <p className="auth-feedback auth-feedback-error">
+        {error}
+        </p>
+        }
+      {
+      loading ? 
+      <p className="page-subtitle">
+        Loading manifest data...
+        </p> 
+        : (
         <div className="stack-list">
           {report?.manifest?.map((m, i) => (
             <div key={i} className="card">
