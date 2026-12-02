@@ -445,6 +445,7 @@ export const BusAvailability = () => (
           </tr>
         </tbody>
       </table>
+      </div>
     </section>
   </div>
 );

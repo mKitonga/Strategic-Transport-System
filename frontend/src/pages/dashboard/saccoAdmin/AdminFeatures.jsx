@@ -664,6 +664,7 @@ export const ManageFares = () => {
                         </option>)}
                         </select>
                         </div>
+            </div>
             <div className="form-group">
               <label className="form-label">
                 Off-peak fare (KES)
