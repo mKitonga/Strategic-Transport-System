@@ -15,7 +15,9 @@ export const Profile = () => {
   return (
     <div style={{ maxWidth: '900px' }}>
       <h1 className="page-title">My Profile</h1>
-      <p className="page-subtitle">Manage your personal details across the transport network.</p>
+      <p className="page-subtitle">
+        Manage your personal details across the transport network.
+      </p>
 
       <div className="card-grid">
         <div className="card" style={{ textAlign: 'center' }}>
@@ -28,12 +30,18 @@ export const Profile = () => {
             {profilePic ? (
               <img src={profilePic} alt="Profile" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             ) : (
-              <span style={{ color: 'var(--color-text-muted)' }}>{user?.name?.charAt(0)?.toUpperCase() || 'U'}</span>
+              <span style={{ color: 'var(--color-text-muted)' }}>
+                {user?.name?.charAt(0)?.toUpperCase() || 'U'}
+              </span>
             )}
           </div>
           <label className="btn" style={{ background: 'var(--color-bg-glass)', cursor: 'pointer', display: 'block' }}>
             Upload Photo
-            <input type="file" style={{ display: 'none' }} accept="image/*" onChange={handleImageUpload} />
+            <input 
+            type="file" 
+            style={{ display: 'none' }} 
+            accept="image/*" 
+            onChange={handleImageUpload} />
           </label>
         </div>
 
@@ -41,22 +49,46 @@ export const Profile = () => {
           <h3>Personal Details</h3>
           <form style={{ marginTop: '1.5rem' }} onSubmit={(e) => { e.preventDefault(); }}>
             <div className="form-group">
-              <label className="form-label">Full Name</label>
-              <input type="text" className="form-input" defaultValue={user?.name || ''} />
+              <label className="form-label">
+                Full Name
+              </label>
+              <input 
+              type="text" 
+              className="form-input" 
+              defaultValue={user?.name || ''} />
             </div>
             <div className="form-group">
-              <label className="form-label">Phone Number</label>
-              <input type="text" className="form-input" defaultValue={user?.phone || ''} />
+              <label className="form-label">
+                Phone Number
+              </label>
+              <input 
+              type="text" 
+              className="form-input" 
+              defaultValue={user?.phone || ''} />
             </div>
             <div className="form-group">
-              <label className="form-label">Email Address</label>
-              <input type="email" className="form-input" defaultValue={user?.email || ''} />
+              <label className="form-label">
+                Email Address
+              </label>
+              <input 
+              type="email" 
+              className="form-input" 
+              defaultValue={user?.email || ''} />
             </div>
             <div className="form-group">
-              <label className="form-label">Role</label>
-              <input type="text" className="form-input" defaultValue={user?.role_label || ''} readOnly />
+              <label className="form-label">
+                Role
+              </label>
+              <input 
+              type="text" 
+              className="form-input" 
+              defaultValue={user?.role_label || ''} readOnly />
             </div>
-            <button className="btn btn-primary" type="submit">Save Changes</button>
+            <button 
+            className="btn btn-primary" 
+            type="submit">
+              Save Changes
+            </button>
           </form>
         </div>
       </div>
@@ -76,7 +108,9 @@ export const Statistics = () => {
   return (
     <div>
       <h1 className="page-title">Role Statistics</h1>
-      <p className="page-subtitle">Focused statistics for {roleMeta.portalName}.</p>
+      <p className="page-subtitle">
+        Focused statistics for {roleMeta.portalName}.
+      </p>
 
       <div className="role-stats-grid" style={{ marginTop: '1.25rem' }}>
         {roleStats.map((stat) => (
@@ -86,7 +120,11 @@ export const Statistics = () => {
           </article>
         ))}
       </div>
-      {error && <p role="alert" className="page-subtitle" style={{ color: 'var(--color-danger)', marginTop: '1rem' }}>{error} Statistics could not be refreshed.</p>}
+      {error && 
+      <p role="alert" className="page-subtitle" style={{ color: 'var(--color-danger)', marginTop: '1rem' }}>
+        {error}
+      </p>
+      }
     </div>
   );
 };

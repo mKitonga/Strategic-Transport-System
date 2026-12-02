@@ -83,7 +83,9 @@ const ActivityReport = ({ type = 'user' }) => {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
         <div>
           <h1 className="page-title">Operational Reports</h1>
-          <p className="page-subtitle">Detailed activity analysis for {report?.period || 'the selected period'}.</p>
+          <p className="page-subtitle">
+            Detailed activity analysis for {report?.period || 'the selected period'}.
+          </p>
         </div>
         <div style={{ display: 'flex', gap: '0.75rem' }}>
           <select className="form-select" value={month} onChange={(e) => setMonth(e.target.value)} style={{ width: 'auto' }}>
@@ -94,23 +96,42 @@ const ActivityReport = ({ type = 'user' }) => {
           <select className="form-select" value={year} onChange={(e) => setYear(e.target.value)} style={{ width: 'auto' }}>
             {[2024, 2025, 2026].map(y => <option key={y} value={y}>{y}</option>)}
           </select>
-          <button className="btn btn-secondary" onClick={exportToCSV} style={{ width: 'auto' }}>Export CSV</button>
-          <button className="btn btn-primary" onClick={() => window.print()} style={{ width: 'auto' }}>Generate PDF</button>
+          <button 
+          className="btn btn-secondary" 
+          onClick={exportToCSV} 
+          style={{ width: 'auto' }}>
+            Export CSV
+          </button>
+          <button 
+          className="btn btn-primary" 
+          onClick={() => window.print()} 
+          style={{ width: 'auto' }}>
+            Generate PDF
+          </button>
         </div>
       </div>
 
-      {error && <p className="auth-feedback auth-feedback-error" style={{ marginBottom: '1rem' }}>{error}</p>}
+      {error && 
+      <p className="auth-feedback auth-feedback-error" style={{ marginBottom: '1rem' }}>
+        {error}
+      </p>
+      }
 
       {loading ? (
-        <div className="card text-center"><p>Loading analytical data...</p></div>
+        <div className="card text-center">
+          <p>Loading analytical data...</p>
+        </div>
       ) : (
         <>
-          {/* Summary Cards for Data Analysis - High Marks in Marking Scheme */}
           <div className="role-stats-grid" style={{ marginBottom: '1.5rem' }}>
             {report?.summary && Object.entries(report.summary).map(([key, value]) => (
               <div className="role-stat-card amber" key={key}>
-                <span style={{ textTransform: 'capitalize' }}>{key.replace(/_/g, ' ')}</span>
-                <strong>{typeof value === 'number' && key.includes('revenue') ? `KES ${value.toLocaleString()}` : value}</strong>
+                <span style={{ textTransform: 'capitalize' }}>
+                  {key.replace(/_/g, ' ')}
+                </span>
+                <strong>
+                  {typeof value === 'number' && key.includes('revenue') ? `KES ${value.toLocaleString()}` : value}
+                </strong>
               </div>
             ))}
             {!report?.summary && (
@@ -128,9 +149,19 @@ const ActivityReport = ({ type = 'user' }) => {
             <table className="data-table">
               <thead>
                 {report?.role === 'sacco_driver' ? (
-                  <tr><th>Date</th><th>Passenger</th><th>Amount</th><th>Status</th></tr>
+                  <tr>
+                    <th>Date</th>
+                    <th>Passenger</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
                 ) : (
-                  <tr><th>Date</th><th>Description</th><th>Amount</th><th>Status</th></tr>
+                  <tr>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
                 )}
               </thead>
               <tbody>

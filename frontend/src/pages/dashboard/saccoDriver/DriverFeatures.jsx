@@ -234,7 +234,7 @@ export const DriverFares = () => {
     setSuccess('');
     try {
       const response = await createFarePrompt({ sacco_route_id: Number(selectedRouteId), boarding_terminal_id: Number(boardingTerminalId), dropoff_terminal_id: Number(dropoffTerminalId), passenger_phone: passengerPhone });
-      setSuccess(response.message || 'Prompt sent.');
+      setSuccess(response.message);
       setPassengerPhone('');
       setModalOpen(false);
     } catch (requestError) {

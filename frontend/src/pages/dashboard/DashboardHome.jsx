@@ -25,21 +25,31 @@ export default function DashboardHome() {
 
       <section className="role-middle-grid">
         <article className="card role-overview-card">
-          <p className="stage-eyebrow">Role Overview</p>
-          <h3>{roleMeta.portalName}</h3>
-          <p className="page-subtitle">{roleMeta.summary}</p>
+          <p className="stage-eyebrow">
+            Role Overview
+          </p>
+          <h3>
+            {roleMeta.portalName}
+          </h3>
+          <p className="page-subtitle">
+            {roleMeta.summary}
+          </p>
           <div className="role-highlight-list">
             {roleMeta.highlights.map((highlight) => (
               <div key={highlight} className="role-highlight-item">
                 <span className="role-highlight-dot"></span>
-                <p>{highlight}</p>
+                <p>
+                  {highlight}
+                </p>
               </div>
             ))}
           </div>
         </article>
 
         <article className="card role-activity-card">
-          <p className="stage-eyebrow">Live Account Data</p>
+          <p className="stage-eyebrow">
+            Live Account Data
+          </p>
           <h3>Current Snapshot</h3>
           <div className="role-mini-stats">
             {roleStats.slice(0, 3).map((stat) => (
@@ -49,7 +59,10 @@ export default function DashboardHome() {
               </div>
             ))}
           </div>
-          {error && <p role="alert" className="page-subtitle" style={{ color: 'var(--color-danger)', marginTop: '1rem' }}>{error} Statistics could not be refreshed.</p>}
+          {error && 
+          <p role="alert" className="page-subtitle" style={{ color: 'var(--color-danger)', marginTop: '1rem' }}>
+            {error}
+          </p>}
         </article>
       </section>
     </div>

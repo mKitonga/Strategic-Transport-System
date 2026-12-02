@@ -63,7 +63,9 @@ const HelpCenter = () => {
       <div className="section-intro">
         <p className="stage-eyebrow">Interactive Support</p>
         <h2>{content.title}</h2>
-        <p>Follow these steps to master the {user?.role_label || 'Strategic Transport'} system tools.</p>
+        <p>
+          Follow these steps to master the {user?.role_label || 'Strategic Transport'} system tools.
+        </p>
       </div>
 
       <div className="operations-split" style={{ marginTop: '2rem' }}>
@@ -83,8 +85,18 @@ const HelpCenter = () => {
             <h3>Need more help?</h3>
             <p>Our transport desk is available 24/7 to resolve technical issues or coordinate route disputes.</p>
             <div style={{ marginTop: '1.5rem' }}>
-              <p><strong>System Integrity:</strong> Verified by Egerton CS Dept</p>
-              <p><strong>Support Email:</strong> support@sts-transport.com</p>
+              <p>
+                <strong>
+                  System Integrity:
+                </strong> 
+                Verified by GEN Z
+              </p>
+              <p>
+                <strong>
+                  Support Email:
+                </strong> 
+                support@strategic_systems.com
+              </p>
             </div>
           </div>
         </div>

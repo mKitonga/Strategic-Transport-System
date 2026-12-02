@@ -18,6 +18,7 @@ export default function PublicComplaintChat() {
   const [sending, setSending] = React.useState(false);
   const [error, setError] = React.useState('');
   const [reference, setReference] = React.useState(null);
+  const [confirmationMessage, setConfirmationMessage] = React.useState('');
 
   const loadOptions = React.useCallback(async () => {
     setLoadingOptions(true);
@@ -75,6 +76,7 @@ export default function PublicComplaintChat() {
     try {
       const result = await apiRequest('/api/complaints', { method: 'POST', body: form });
       setReference(result.complaint_id);
+      setConfirmationMessage(result.message);
       setStep('success');
     } catch (err) {
       setError(err.message || 'Could not submit your complaint. Please try again.');
@@ -86,6 +88,7 @@ export default function PublicComplaintChat() {
   const resetChat = () => {
     setForm(emptyComplaint);
     setReference(null);
+    setConfirmationMessage('');
     setError('');
     setStep('service');
   };
@@ -130,7 +133,7 @@ export default function PublicComplaintChat() {
             <dt>Service</dt><dd>{serviceLabels[form.service_type]}</dd><dt>Operator</dt><dd>{form.service_name}</dd><dt>{form.service_type === 'school' ? 'Location' : 'Route'}</dt><dd>{form.service_type === 'school' ? form.location : form.route_name}</dd><dt>Incident</dt><dd>{form.message}</dd><dt>Contact</dt><dd>{[form.passenger_phone, form.passenger_email].filter(Boolean).join(' · ')}</dd>
           </dl><button type="button" className="sts-chat-primary" onClick={submitComplaint} disabled={sending}>{sending ? 'Submitting…' : 'Confirm and submit'}</button><button type="button" className="sts-chat-back" onClick={() => setStep('details')} disabled={sending}>← Edit complaint</button></div>}
 
-          {step === 'success' && <div className="sts-chat-success"><span>✓</span><strong>Complaint submitted</strong><p>Your complaint has been sent to the relevant transport administrator.</p><div className="sts-chat-reference">Reference number<b>#{reference}</b></div><button type="button" className="sts-chat-primary" onClick={resetChat}>Submit another complaint</button></div>}
+          {step === 'success' && <div className="sts-chat-success"><span>✓</span><strong>{confirmationMessage}</strong><div className="sts-chat-reference">Reference number<b>#{reference}</b></div><button type="button" className="sts-chat-primary" onClick={resetChat}>Submit another complaint</button></div>}
 
           {error && step !== 'operator' && <p className="sts-chat-error" role="alert">{error}</p>}
         </div>

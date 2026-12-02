@@ -16,10 +16,10 @@ export default function ForgotPassword() {
 
     try {
       const response = await requestPasswordReset({ email });
-      setStatus({ type: 'success', message: response.message || 'If an account exists, a reset link has been sent.' });
+      setStatus({ type: 'success', message: response.message });
       setEmail('');
     } catch (err) {
-      setStatus({ type: 'error', message: err.message || 'Something went wrong. Please try again.' });
+      setStatus({ type: 'error', message: err.message });
     } finally {
       setLoading(false);
     }

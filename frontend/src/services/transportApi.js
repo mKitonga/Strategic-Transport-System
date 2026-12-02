@@ -47,8 +47,15 @@ export async function apiRequest(path, { method = 'GET', body, token } = {}) {
   const data = await response.json().catch(() => ({}))
 
   if (!response.ok) {
+    const validationMessages = data.errors && typeof data.errors === 'object'
+      ? Object.values(data.errors).flat().filter(Boolean)
+      : []
+    const message = data.message && data.message !== 'The given data was invalid.'
+      ? data.message
+      : [...(data.message ? [data.message] : []), ...validationMessages].join(' ')
+
     throw new Error(
-      data.message || `Request failed with status ${response.status}`,
+      message || `Request failed with status ${response.status}`,
     )
   }
 

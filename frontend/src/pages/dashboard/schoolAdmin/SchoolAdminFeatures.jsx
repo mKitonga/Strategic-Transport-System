@@ -1276,8 +1276,8 @@ export const SaccoComm = () => {
     event.preventDefault();
     if (!selectedAdmin) return;
     try {
-      await createSchoolSaccoRequest({ preferred_sacco_admin_id: selectedAdmin.id, requested_vehicles: Number(requestForm.requested_vehicles), notes: requestForm.notes });
-      setSuccess('Vehicle request sent successfully.');
+      const response = await createSchoolSaccoRequest({ preferred_sacco_admin_id: selectedAdmin.id, requested_vehicles: Number(requestForm.requested_vehicles), notes: requestForm.notes });
+      setSuccess(response.message);
       setRequestForm({ requested_vehicles: 1, notes: '' });
       setModalOpen(false);
     } catch (err) { setError(err.message); }
@@ -1287,8 +1287,8 @@ export const SaccoComm = () => {
     event.preventDefault();
     if (!selectedAdmin) return;
     try {
-      await sendSchoolSaccoMessage({ sacco_admin_id: selectedAdmin.id, message: messageForm.message });
-      setSuccess('Message sent successfully.');
+      const response = await sendSchoolSaccoMessage({ sacco_admin_id: selectedAdmin.id, message: messageForm.message });
+      setSuccess(response.message);
       setMessageForm({ message: '' });
       setModalOpen(false);
     } catch (err) { setError(err.message); }

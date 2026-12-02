@@ -73,7 +73,7 @@ export default function AuthPanel({ roles, onAuthenticated }) {
     try {
       const response = await registerUser(registerForm)
       onAuthenticated(response)
-      setFeedback('Account created and signed in successfully.')
+      setFeedback(response.message)
       setRegisterForm(registerDefaults)
     } catch (requestError) {
       setError(requestError.message)
@@ -91,7 +91,7 @@ export default function AuthPanel({ roles, onAuthenticated }) {
     try {
       const response = await loginUser(loginForm)
       onAuthenticated(response)
-      setFeedback('Login successful.')
+      setFeedback(response.message)
       setLoginForm({ email: '', password: '' })
     } catch (requestError) {
       setError(requestError.message)

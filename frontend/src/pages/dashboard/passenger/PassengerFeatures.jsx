@@ -88,9 +88,7 @@ export const PassengerBooking = () => {
         phone,
         seat: selectedSeat,
       });
-      setMessage(
-        `${response.message} M-Pesa prompt prepared for ${response.payment.phone} on seat ${response.payment.seat}.`,
-      );
+      setMessage(response.message);
       setStep(5);
     } catch (requestError) {
       setError(requestError.message);
@@ -254,7 +252,7 @@ export const PassengerBooking = () => {
 
       {step === 5 && (
         <div className="card" style={{ textAlign: 'center', padding: '2.5rem 2rem' }}>
-          <h2 style={{ color: 'var(--color-success)', marginBottom: '1rem' }}>Payment Prompt Ready</h2>
+          <h2 style={{ color: 'var(--color-success)', marginBottom: '1rem' }}>Booking response</h2>
           <p style={{ color: 'var(--color-text-muted)', marginBottom: '1.5rem' }}>{message}</p>
           <button className="btn btn-primary" onClick={resetBooking}>
             Book Another Trip

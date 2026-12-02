@@ -144,11 +144,19 @@ const TrafficMap = ({ center = [36.8219, -1.2921], zoom = 12 }) => { // Default 
               onClick={() => selectPlace(place)}
               style={{ display: 'block', width: '100%', textAlign: 'left', padding: '11px 14px', border: 0, borderBottom: '1px solid rgba(0,0,0,.08)', background: 'transparent', color: 'inherit', cursor: 'pointer' }}
             >
-              <span style={{ display: 'block', fontWeight: 600 }}>{place.poi?.name || place.address?.freeformAddress || 'Place'}</span>
-              <span style={{ display: 'block', marginTop: 3, fontSize: 12, opacity: 0.72 }}>{place.address?.freeformAddress || place.address?.municipality || ''}</span>
+              <span style={{ display: 'block', fontWeight: 600 }}>
+                {place.poi?.name || place.address?.freeformAddress || 'Place'}
+              </span>
+              <span style={{ display: 'block', marginTop: 3, fontSize: 12, opacity: 0.72 }}>
+                {place.address?.freeformAddress || place.address?.municipality || ''}
+              </span>
             </button>
           ))}
-          {searchError && <p role="status" style={{ margin: 0, padding: '11px 14px', fontSize: 13 }}>{searchError}</p>}
+          {searchError && 
+          <p role="status" style={{ margin: 0, padding: '11px 14px', fontSize: 13 }}>
+            {searchError}
+          </p>
+          }
         </div>
       )}
       <div
@@ -156,7 +164,11 @@ const TrafficMap = ({ center = [36.8219, -1.2921], zoom = 12 }) => { // Default 
         aria-label="TomTom map with live traffic flow and incidents"
         style={{ position: 'relative', zIndex: 0, height: '100%', width: '100%', minHeight: '300px', borderRadius: '8px' }}
       />
-      {mapError && <p role="alert" style={{ color: 'var(--color-danger)', marginTop: '0.75rem' }}>{mapError}</p>}
+      {mapError && 
+      <p role="alert" style={{ color: 'var(--color-danger)', marginTop: '0.75rem' }}>
+        {mapError}
+      </p>
+      }
     </div>
   );
 };

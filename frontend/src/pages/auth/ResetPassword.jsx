@@ -45,12 +45,12 @@ export default function ResetPassword() {
         password: formData.password,
         password_confirmation: formData.password_confirmation
       });
-      setStatus({ type: 'success', message: response.message || 'Password reset successful! Redirecting to login...' });
+      setStatus({ type: 'success', message: response.message });
       setTimeout(() => {
         navigate('/auth/login');
       }, 2500);
     } catch (err) {
-      setStatus({ type: 'error', message: err.message || 'Failed to reset password. The link may have expired.' });
+      setStatus({ type: 'error', message: err.message });
     } finally {
       setLoading(false);
     }

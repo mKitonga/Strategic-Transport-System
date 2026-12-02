@@ -52,65 +52,114 @@ export const Home = () => {
   <div className="public-page home-page" style={{ padding: '0.5rem' }}>
     <section className="transit-hero" style={{ padding: '1.5rem', minHeight: '320px', marginBottom: '0.75rem' }}>
       <div className="transit-hero-copy">
-        <p className="stage-eyebrow">Gateway</p>
-        <h2 style={{ fontSize: '1.75rem', lineHeight: 1.2, marginBottom: '0.5rem' }}>Strategic Transport Command</h2>
+        <p className="stage-eyebrow">
+          Gateway
+        </p>
+        <h2 style={{ fontSize: '1.75rem', lineHeight: 1.2, marginBottom: '0.5rem' }}>
+          Strategic Transport Command
+        </h2>
         <p style={{ fontSize: '0.9rem', marginBottom: '1rem', maxWidth: '480px' }}>
           One desk for public movement, school coordination, and booking access. The figures and configured routes below come from the backend.
         </p>
         <div className="hero-actions" style={{ gap: '0.5rem' }}>
-          <Link to="/auth/register" className="nav-btn nav-btn-primary" style={{ padding: '0.5rem 1rem' }}>Create Account</Link>
-          <Link to="/booking" className="nav-btn nav-btn-outline" style={{ padding: '0.5rem 1rem' }}>Booking Desk</Link>
+          <Link to="/auth/register" className="nav-btn nav-btn-primary" style={{ padding: '0.5rem 1rem' }}>
+          Create Account
+          </Link>
+          <Link to="/booking" className="nav-btn nav-btn-outline" style={{ padding: '0.5rem 1rem' }}>
+            Booking Desk
+          </Link>
         </div>
       </div>
       <div className="route-map-card" style={{ padding: '1rem' }}>
         <div className="route-map-header" style={{ marginBottom: '0.75rem' }}>
           <strong>Network Grid</strong>
-          <span>Routes registered by different SACCOs</span>
+          <span>
+            Routes registered by different SACCOs
+          </span>
         </div>
-        {loadError ? <p role="alert">{loadError}</p> : overview && overview.featured_routes?.length ? (
+        {loadError ? 
+        <p role="alert">
+          {loadError}
+        </p> 
+        : overview && overview.featured_routes?.length ? (
           <div className="route-lines" style={{ gap: '0.4rem' }}>
             {overview.featured_routes.map((route, index) => (
               <div className={`route-line ${['amber', 'teal', 'green'][index % 3]}`} key={route.id} style={{ padding: '0.3rem 0.6rem', fontSize: '0.75rem' }}>
-                <span>{route.route_name}</span><span>{route.location || route.sacco_name}</span>
+                <span>
+                  {route.route_name}
+                </span>
+                <span>
+                  {route.location || route.sacco_name}
+                </span>
               </div>
             ))}
           </div>
-        ) : <p>{overview ? 'No routes are currently registered for active SACCOs.' : 'Loading registered routes...'}</p>}
+        ) : 
+        <p>
+          {overview ? 'No routes are currently registered for active SACCOs.' : 'Loading registered routes...'}
+        </p>
+        }
       </div>
     </section>
 
     <section className="transport-pulse-grid" style={{ gap: '0.5rem', marginBottom: '0.75rem' }}>
       {pulse.map((item) => (
         <article className="transport-pulse-card" key={item.label} style={{ padding: '0.75rem' }}>
-          <span style={{ fontSize: '0.7rem' }}>{item.label}</span>
-          <strong style={{ fontSize: '1.25rem' }}>{item.value ?? (loadError ? 'Unavailable' : 'Loading...')}</strong>
-          <p style={{ fontSize: '0.75rem', marginTop: '0.2rem' }}>{item.note}</p>
+          <span style={{ fontSize: '0.7rem' }}>
+            {item.label}
+          </span>
+          <strong style={{ fontSize: '1.25rem' }}>
+            {item.value ?? (loadError ? 'Unavailable' : 'Loading...')}
+          </strong>
+          <p style={{ fontSize: '0.75rem', marginTop: '0.2rem' }}>
+            {item.note}
+          </p>
         </article>
       ))}
     </section>
-    {loadError && <p role="alert" className="page-subtitle" style={{ color: 'var(--color-danger)' }}>{loadError}</p>}
+    {loadError && 
+    <p role="alert" className="page-subtitle" style={{ color: 'var(--color-danger)' }}>
+      {loadError}
+    </p>
+    }
 
     <section className="operations-split compact-ops" style={{ gap: '0.5rem' }}>
       <div className="operations-panel" style={{ padding: '1rem' }}>
         <h3 style={{ fontSize: '1rem', marginBottom: '0.5rem' }}>Operational Snapshot</h3>
         <div className="ops-list" style={{ gap: '0.4rem' }}>
           <div className="ops-item">
-            <strong style={{ fontSize: '0.85rem' }}>SACCO Visibility</strong>
-            <span style={{ fontSize: '0.8rem' }}>Track presence and route availability.</span>
+            <strong style={{ fontSize: '0.85rem' }}>
+              SACCO Visibility
+            </strong>
+            <span style={{ fontSize: '0.8rem' }}>
+              Track presence and route availability.
+            </span>
           </div>
           <div className="ops-item">
-            <strong style={{ fontSize: '0.85rem' }}>School Trust</strong>
-            <span style={{ fontSize: '0.8rem' }}>Participating schools and admins.</span>
+            <strong style={{ fontSize: '0.85rem' }}>
+              School Trust
+            </strong>
+            <span style={{ fontSize: '0.8rem' }}>
+              Participating schools and admins.
+            </span>
           </div>
         </div>
       </div>
       <div className="operations-panel accent" style={{ padding: '1rem' }}>
         <h3 style={{ fontSize: '1rem', marginBottom: '0.5rem' }}>System Access</h3>
         <div className="ops-tags" style={{ gap: '0.35rem' }}>
-          <span style={{ fontSize: '0.75rem', padding: '0.2rem 0.5rem' }}>Traffic Board</span>
-          <span style={{ fontSize: '0.75rem', padding: '0.2rem 0.5rem' }}>SACCO Directory</span>
-          <span style={{ fontSize: '0.75rem', padding: '0.2rem 0.5rem' }}>School Directory</span>
-          <span style={{ fontSize: '0.75rem', padding: '0.2rem 0.5rem' }}>Help Centre</span>
+          <span style={{ fontSize: '0.75rem', padding: '0.2rem 0.5rem' }}>
+            Traffic Board
+          </span>
+          <span style={{ fontSize: '0.75rem', padding: '0.2rem 0.5rem' }}>
+            SACCO Directory
+          </span>
+          <span style={{ fontSize: '0.75rem', padding: '0.2rem 0.5rem' }}>
+            School Directory
+          </span>
+          <span style={{ fontSize: '0.75rem', padding: '0.2rem 0.5rem' }}>
+            Help Centre
+          </span>
         </div>
       </div>
     </section>
@@ -167,15 +216,22 @@ function DirectoryDetails({ item, directoryType }) {
               font: 'inherit', cursor: 'pointer',
             }}
           >
-            {tab.label} <span style={{ opacity: 0.72 }}>({tab.count})</span>
+            {tab.label} 
+            <span style={{ opacity: 0.72 }}>
+              ({tab.count})
+            </span>
           </button>
         ))}
       </div>
 
       <div id={`${directoryType}-details-${item.id}-${activeTab}`} role="tabpanel" style={{ padding: 16 }}>
         <div className="info-topline" style={{ marginBottom: 12 }}>
-          <strong>{item.name} · {activeTab === 'routes' ? 'Routes' : activeTab === 'terminals' ? 'Terminals' : 'Fares'}</strong>
-          <span className="page-subtitle" style={{ margin: 0 }}>{activeTab === 'routes' ? `${routes.length} routes` : activeTab === 'terminals' ? `${terminals.length} terminals` : `${fareRows.length} fares`}</span>
+          <strong>
+            {item.name} · {activeTab === 'routes' ? 'Routes' : activeTab === 'terminals' ? 'Terminals' : 'Fares'}
+          </strong>
+          <span className="page-subtitle" style={{ margin: 0 }}>
+            {activeTab === 'routes' ? `${routes.length} routes` : activeTab === 'terminals' ? `${terminals.length} terminals` : `${fareRows.length} fares`}
+          </span>
         </div>
         <div className="data-table-wrap">
           {activeTab === 'routes' ? (
@@ -199,10 +255,10 @@ function DirectoryDetails({ item, directoryType }) {
                     <td>{route.fares?.length || 0}</td>
                   </tr>
                 ))}
-                {
-                routes.length === 0 && <tr>
+                {routes.length === 0 && 
+                <tr>
                   <td colSpan="5" className="empty-table-cell">No routes registered for this {heading.toLowerCase()}.</td>
-                  </tr>
+                </tr>
                   }
               </tbody>
             </table>
@@ -214,8 +270,8 @@ function DirectoryDetails({ item, directoryType }) {
                   <th>Terminal</th>
                   <th>Route</th>
                   <th>Order</th>
-                  </tr>
-                  </thead>
+                </tr>
+              </thead>
               <tbody>
                 {terminals.map((terminal, index) => (
                   <tr key={`${terminal.routeId}-${terminal.order}`}>
@@ -225,17 +281,26 @@ function DirectoryDetails({ item, directoryType }) {
                     <td>{terminal.order}</td>
                   </tr>
                 ))}
-                {
-                terminals.length === 0 &&
+                {terminals.length === 0 &&
                 <tr>
                   <td colSpan="4" className="empty-table-cell">No terminals registered for this {heading.toLowerCase()}.</td>
-                    </tr>
+                </tr>
                 }
               </tbody>
             </table>
           ) : (
             <table className="data-table">
-              <thead><tr><th>#</th><th>Route</th><th>From</th><th>To</th><th>Standard fare</th><th>Peak fare</th><th>Off-peak fare</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Route</th>
+                  <th>From</th>
+                  <th>To</th>
+                  <th>Standard fare</th>
+                  <th>Peak fare</th>
+                  <th>Off-peak fare</th>
+                </tr>
+              </thead>
               <tbody>
                 {fareRows.map((fare, index) => (
                   <tr key={fare.id}>
@@ -248,7 +313,13 @@ function DirectoryDetails({ item, directoryType }) {
                     <td>{formatFare(fare.off_peak_amount)}</td>
                   </tr>
                 ))}
-                {fareRows.length === 0 && <tr><td colSpan="7" className="empty-table-cell">No fares have been registered for this SACCO yet.</td></tr>}
+                {fareRows.length === 0 && 
+                <tr>
+                  <td colSpan="7" className="empty-table-cell">
+                    No fares have been registered for this SACCO yet.
+                  </td>
+                </tr>
+                }
               </tbody>
             </table>
           )}
@@ -270,7 +341,18 @@ function DirectoryTable({ items, directoryType, selectedId, onSelect, loading, e
       <div className="info-card" style={{ padding: 0 }}>
         <div className="data-table-wrap">
           <table className="data-table">
-            <thead><tr><th>#</th><th>{heading}</th><th>Location</th><th>{heading} administrator</th><th>Phone</th><th>Email</th><th>Routes</th><th>Details</th></tr></thead>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>{heading}</th>
+                <th>Location</th>
+                <th>{heading} administrator</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Routes</th>
+                <th>Details</th>
+              </tr>
+            </thead>
             <tbody>
               {items.map((item, index) => (
                 <tr key={item.id} style={{ background: selectedItem?.id === item.id ? 'rgba(255, 206, 0, 0.09)' : undefined }}>
@@ -301,14 +383,33 @@ function DirectoryTable({ items, directoryType, selectedId, onSelect, loading, e
                   </td>
                 </tr>
               ))}
-              {!loading && !error && items.length === 0 && <tr><td colSpan="8" className="empty-table-cell">No active {label} are registered yet.</td></tr>}
-              {loading && <tr><td colSpan="8" className="empty-table-cell">Loading {label} from the backend…</td></tr>}
-              {error && <tr><td colSpan="8" role="alert" className="empty-table-cell" style={{ color: 'var(--color-danger)' }}>{error}</td></tr>}
+              {!loading && !error && items.length === 0 && 
+              <tr>
+                <td colSpan="8" className="empty-table-cell">
+                  No active {label} are registered yet.
+                </td>
+              </tr>
+              }
+              {loading && 
+              <tr>
+                <td colSpan="8" className="empty-table-cell">
+                  Loading {label} from the backend…
+                </td>
+              </tr>}
+              {error && 
+              <tr>
+                <td colSpan="8" role="alert" className="empty-table-cell" style={{ color: 'var(--color-danger)' }}>
+                  {error}
+                </td>
+              </tr>
+              }
             </tbody>
           </table>
         </div>
       </div>
-      {selectedItem && detailsOpen && <DirectoryDetails key={`${directoryType}-${selectedItem.id}`} item={selectedItem} directoryType={directoryType} />}
+      {selectedItem && detailsOpen && 
+      <DirectoryDetails key={`${directoryType}-${selectedItem.id}`} item={selectedItem} directoryType={directoryType} />
+      }
     </>
   );
 }
@@ -383,22 +484,36 @@ export const HelpCenter = () => (
         <h3>How to use the system</h3>
         <div className="ops-list">
           <div className="ops-item">
-            <strong>1. Start with the public dashboard</strong>
-            <span>Use the left rail to view traffic, SACCOs, schools, policies, help, and booking services.</span>
+            <strong>
+              1. Start with the public dashboard
+            </strong>
+            <span>
+              Use the left rail to view traffic, SACCOs, schools, policies, help, and booking services.
+            </span>
           </div>
           <div className="ops-item">
-            <strong>2. Register using your role</strong>
-            <span>Choose the correct role and complete the exact fields requested for that user type.</span>
+            <strong>
+              2. Register using your role
+            </strong>
+            <span>
+              Choose the correct role and complete the exact fields requested for that user type.
+            </span>
           </div>
           <div className="ops-item">
-            <strong>3. Log in with your saved details</strong>
-            <span>After registration, use the same email and password to access your own page.</span>
+            <strong>
+              3. Log in with your saved details
+            </strong>
+            <span>
+              After registration, use the same email and password to access your own page.
+            </span>
           </div>
         </div>
       </div>
       <div className="operations-panel accent">
         <h3>Passenger support</h3>
-        <p>If you face a problem with a vehicle or service, you can submit a formal complaint against SACCOs, schools, or booking companies.</p>
+        <p>
+          If you face a problem with a vehicle or service, you can submit a formal complaint against SACCOs, schools, or booking companies.
+        </p>
         <Link to="/complaints" className="btn btn-primary" style={{ display: 'inline-block', marginTop: '1rem' }}>
           Go to Complaints Desk
         </Link>
@@ -424,7 +539,7 @@ export const PassengerComplaints = () => {
   const [optionsError, setOptionsError] = React.useState('');
   const [optionsRetry, setOptionsRetry] = React.useState(0);
   const [error, setError] = React.useState('');
-  const [success, setSuccess] = React.useState(false);
+  const [success, setSuccess] = React.useState(null);
 
   React.useEffect(() => {
     let cancelled = false;
@@ -461,10 +576,10 @@ export const PassengerComplaints = () => {
     setLoading(true);
     setError('');
     try {
-      await apiRequest('/api/complaints', { method: 'POST', body: formData });
-      setSuccess(true);
+      const response = await apiRequest('/api/complaints', { method: 'POST', body: formData });
+      setSuccess(response);
     } catch (err) {
-      setError('Connection error.');
+      setError(err.message);
     } finally {
       setLoading(false);
     }
@@ -474,13 +589,19 @@ export const PassengerComplaints = () => {
     return (
       <div className="public-page narrow-page">
         <div className="card text-center" style={{ padding: '4rem 2rem', border: '2px solid var(--color-brand)' }}>
-          <div className="status-pill live" style={{ marginBottom: '1.5rem', fontSize: '0.9rem', padding: '0.5rem 1rem' }}>Ticket Issued Successfully</div>
-          <h2 style={{ fontSize: '2rem', marginBottom: '1rem' }}>We've Received Your Report</h2>
+          <div className="status-pill live" style={{ marginBottom: '1.5rem', fontSize: '0.9rem', padding: '0.5rem 1rem' }}>Submission status</div>
+          <h2 style={{ fontSize: '2rem', marginBottom: '1rem' }}>{success.message}</h2>
           <p className="page-subtitle" style={{ maxWidth: '500px', margin: '0 auto 2rem' }}>
-            Your feedback has been routed to the respective transport administrator. 
-            We prioritize safety and fair conduct in our network.
+            Complaint reference: {success.complaint_id}
           </p>
-          <button onClick={() => { setSuccess(false); setStep(1); setFormData({ service_type: '', service_name: '', route_name: '', location: '', passenger_phone: '', passenger_email: '', message: '' }); }} className="btn btn-primary">
+          <button 
+          onClick={() => { 
+            setSuccess(null); 
+            setStep(1); 
+            setFormData(
+              { service_type: '', service_name: '', route_name: '', location: '', passenger_phone: '', passenger_email: '', message: '' }
+              ); }} 
+          className="btn btn-primary">
             File another report
           </button>
         </div>
@@ -491,12 +612,15 @@ export const PassengerComplaints = () => {
   return (
     <div className="public-page narrow-page">
       <div className="section-intro">
-        <p className="stage-eyebrow">Redress Desk</p>
+        <p className="stage-eyebrow">
+          Redress Desk
+        </p>
         <h2>Transport Conduct Reporting</h2>
-        <p>Ensure every operator in our network remains accountable. Select the service type below to start your report.</p>
+        <p>
+          Ensure every operator in our network remains accountable. Select the service type below to start your report.
+        </p>
       </div>
 
-      {/* Progress Indicator */}
       <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '2rem' }}>
         {[1, 2, 3].map(s => (
           <div key={s} style={{ 
@@ -510,23 +634,51 @@ export const PassengerComplaints = () => {
       </div>
 
       <div className="card" style={{ position: 'relative' }}>
-        {error && <p className="auth-feedback auth-feedback-error">{error}</p>}
+        {error && 
+        <p className="auth-feedback auth-feedback-error">
+          {error}
+        </p>}
 
         {step === 1 && (
           <div className="fade-in">
-            <h3 style={{ marginBottom: '1.5rem', fontSize: '1.25rem' }}>Select Service Category</h3>
+            <h3 style={{ marginBottom: '1.5rem', fontSize: '1.25rem' }}>
+              Select Service Category
+            </h3>
             <div className="complaint-category-grid">
-              <button type="button" aria-pressed={formData.service_type === 'sacco'} className={`complaint-category-card ${formData.service_type === 'sacco' ? 'active' : ''}`} onClick={() => handleTypeSelect('sacco')}>
-                <strong>SACCO Service</strong>
-                <span>Matatus & Urban Transit</span>
+              <button 
+              type="button" aria-pressed={formData.service_type === 'sacco'} 
+              className={`complaint-category-card ${formData.service_type === 'sacco' ? 'active' : ''}`} 
+              onClick={() => handleTypeSelect('sacco')}>
+                <strong>
+                  SACCO Service
+                </strong>
+                <span>
+                  Matatus & Urban Transit
+                </span>
               </button>
-              <button type="button" aria-pressed={formData.service_type === 'school'} className={`complaint-category-card ${formData.service_type === 'school' ? 'active' : ''}`} onClick={() => handleTypeSelect('school')}>
-                <strong>School Transport</strong>
-                <span>Student Pickup Services</span>
+              <button 
+              type="button" 
+              aria-pressed={formData.service_type === 'school'} 
+              className={`complaint-category-card ${formData.service_type === 'school' ? 'active' : ''}`} 
+              onClick={() => handleTypeSelect('school')}>
+                <strong>
+                  School Transport
+                </strong>
+                <span>
+                  Student Pickup Services
+                </span>
               </button>
-              <button type="button" aria-pressed={formData.service_type === 'booking'} className={`complaint-category-card ${formData.service_type === 'booking' ? 'active' : ''}`} onClick={() => handleTypeSelect('booking')}>
-                <strong>Booking Service</strong>
-                <span>Long Distance Companies</span>
+              <button 
+              type="button" 
+              aria-pressed={formData.service_type === 'booking'} 
+              className={`complaint-category-card ${formData.service_type === 'booking' ? 'active' : ''}`} 
+              onClick={() => handleTypeSelect('booking')}>
+                <strong>
+                  Booking Service
+                </strong>
+                <span>
+                  Long Distance Companies
+                </span>
               </button>
             </div>
           </div>
@@ -534,13 +686,22 @@ export const PassengerComplaints = () => {
 
         {step === 2 && (
           <div className="fade-in">
-            <h3 style={{ marginBottom: '1.5rem', fontSize: '1.25rem' }}>Assign to Operator</h3>
+            <h3 style={{ marginBottom: '1.5rem', fontSize: '1.25rem' }}>
+              Assign to Operator
+            </h3>
             <div className="form-group">
-              <label className="form-label">Select {formData.service_type === 'sacco' ? 'SACCO' : formData.service_type === 'school' ? 'School' : 'Company'}</label>
+              <label className="form-label">
+                Select {formData.service_type === 'sacco' ? 'SACCO' : formData.service_type === 'school' ? 'School' : 'Company'}
+              </label>
               {optionsError && (
                 <div className="auth-feedback auth-feedback-error" role="alert">
                   {optionsError}{' '}
-                  <button type="button" className="btn btn-outline" onClick={() => setOptionsRetry((retry) => retry + 1)}>Retry</button>
+                  <button 
+                  type="button" 
+                  className="btn btn-outline" 
+                  onClick={() => setOptionsRetry((retry) => retry + 1)}>
+                    Retry
+                  </button>
                 </div>
               )}
               <select 
@@ -552,19 +713,32 @@ export const PassengerComplaints = () => {
                 <option value="">
                   {optionsLoading ? 'Loading operators...' : optionsError ? 'Unable to load operators' : 'Choose operator...'}
                 </option>
-                {formData.service_type === 'sacco' && options.saccos.map(s => <option key={s.name} value={s.name}>{s.name}</option>)}
-                {formData.service_type === 'school' && options.schools.map(s => <option key={`${s.name}-${s.locations?.[0] || ''}`} value={s.name}>{s.name}</option>)}
-                {formData.service_type === 'booking' && options.booking_companies.map(s => <option key={s.name} value={s.name}>{s.name}</option>)}
+                {formData.service_type === 'sacco' 
+                && options.saccos.map(s => 
+                <option key={s.name} value={s.name}>{s.name}</option>
+                )}
+                {formData.service_type === 'school' 
+                && options.schools.map(s => 
+                <option key={`${s.name}-${s.locations?.[0] || ''}`} value={s.name}>{s.name}</option>
+                )}
+                {formData.service_type === 'booking' 
+                && options.booking_companies.map(s => 
+                <option key={s.name} value={s.name}>{s.name}</option>
+                )}
               </select>
               {!optionsLoading && !optionsError && !(
                 formData.service_type === 'sacco' ? options.saccos.length :
                   formData.service_type === 'school' ? options.schools.length : options.booking_companies.length
-              ) && <small className="page-subtitle">No registered operators are available for this category yet.</small>}
+              ) && 
+              <small className="page-subtitle">No registered operators are available for this category yet.</small>
+              }
             </div>
 
             {formData.service_type === 'school' ? (
               <div className="form-group">
-                <label className="form-label">Zone / Location</label>
+                <label className="form-label">
+                  Zone / Location
+                </label>
                 <select 
                   className="form-select" 
                   value={formData.location} 
@@ -572,12 +746,18 @@ export const PassengerComplaints = () => {
                   disabled={!formData.service_name}
                 >
                   <option value="">Choose location...</option>
-                  {options.schools.find(s => s.name === formData.service_name)?.locations.map(l => <option key={l} value={l}>{l}</option>)}
+                  {options.schools.find(
+                    s => s.name === formData.service_name)
+                    ?.locations.map(l => 
+                    <option key={l} value={l}>{l}</option>
+                    )}
                 </select>
               </div>
             ) : (
               <div className="form-group">
-                <label className="form-label">Specific Route</label>
+                <label className="form-label">
+                  Specific Route
+                </label>
                 <select 
                   className="form-select" 
                   value={formData.route_name} 
@@ -585,14 +765,26 @@ export const PassengerComplaints = () => {
                   disabled={!formData.service_name}
                 >
                   <option value="">Choose route...</option>
-                  {formData.service_type === 'sacco' && options.saccos.find(s => s.name === formData.service_name)?.routes.map(r => <option key={r} value={r}>{r}</option>)}
-                  {formData.service_type === 'booking' && options.booking_companies.find(s => s.name === formData.service_name)?.routes.map(r => <option key={r} value={r}>{r}</option>)}
+                  {formData.service_type === 'sacco' && options.saccos.find(
+                    s => s.name === formData.service_name)
+                    ?.routes.map(r => 
+                    <option key={r} value={r}>{r}</option>
+                    )}
+                  {formData.service_type === 'booking' && options.booking_companies.find(
+                    s => s.name === formData.service_name)
+                    ?.routes.map(r => 
+                    <option key={r} value={r}>{r}</option>
+                    )}
                 </select>
               </div>
             )}
 
             <div className="hero-actions" style={{ marginTop: '2rem' }}>
-              <button className="btn btn-outline" onClick={() => setStep(1)}>Previous</button>
+              <button 
+              className="btn btn-outline" 
+              onClick={() => setStep(1)}>
+                Previous
+              </button>
               <button 
                 className="btn btn-primary" 
                 onClick={() => setStep(3)} 
@@ -609,7 +801,9 @@ export const PassengerComplaints = () => {
             <h3 style={{ marginBottom: '1.5rem', fontSize: '1.25rem' }}>Finalize Report</h3>
             <div className="auth-grid auth-grid-two">
               <div className="form-group">
-                <label className="form-label">Contact Phone</label>
+                <label className="form-label">
+                  Contact Phone
+                </label>
                 <input 
                   type="text" 
                   className="form-input" 
@@ -619,7 +813,9 @@ export const PassengerComplaints = () => {
                 />
               </div>
               <div className="form-group">
-                <label className="form-label">Contact Email (Optional)</label>
+                <label className="form-label">
+                  Contact Email (Optional)
+                </label>
                 <input 
                   type="email" 
                   className="form-input" 
@@ -642,7 +838,9 @@ export const PassengerComplaints = () => {
             </div>
 
             <div className="hero-actions" style={{ marginTop: '2rem' }}>
-              <button type="button" className="btn btn-outline" onClick={() => setStep(2)}>Back</button>
+              <button type="button" className="btn btn-outline" onClick={() => setStep(2)}>
+                Back
+              </button>
               <button 
                 type="submit" 
                 className="btn btn-primary" 
@@ -689,28 +887,56 @@ export const BookingServices = () => {
         <article className="info-card" key={company.id}>
           <div className="info-topline">
             <strong>{company.name}</strong>
-            <span className="status-pill live">{company.location || 'Location not provided'}</span>
+            <span className="status-pill live">
+              {company.location || 'Location not provided'}
+            </span>
           </div>
           {company.routes?.length ? company.routes.map((route) => (
             <p key={route.id}>
-              <strong>{route.route_name || route.name}:</strong>{' '}
+              <strong>
+                {route.route_name || route.name}:
+              </strong>
+              {' '}
               {route.departure && route.destination
                 ? `${route.departure} to ${route.destination}`
                 : (route.location || 'Location not provided')}
               {route.terminals?.length ? ` — ${route.terminals.map((terminal) => terminal.terminal_name).join(' → ')}` : ''}
               {route.fare !== undefined && route.fare !== null ? ` | KES ${Number(route.fare).toLocaleString()}` : ''}
             </p>
-          )) : <p>No routes are available for this company yet.</p>}
-          {company.contact_phone && <p><strong>Phone:</strong> {company.contact_phone}</p>}
-          {company.contact_email && <p><strong>Email:</strong> {company.contact_email}</p>}
+          )) : 
+          <p>No routes are available for this company yet.</p>
+          }
+          {company.contact_phone && 
+          <p>
+            <strong>Phone:</strong> 
+            {company.contact_phone}
+          </p>
+          }
+          {company.contact_email && 
+          <p>
+            <strong>Email:</strong> 
+            {company.contact_email}
+          </p>}
           <Link to="/dashboard/passenger/book" className="inline-route-link">
             Open booking flow
           </Link>
         </article>
       ))}
-      {loading && <p className="page-subtitle">Loading booking services from the backend...</p>}
-      {!loading && !error && companies.length === 0 && <p className="page-subtitle">No booking companies are registered yet.</p>}
-      {error && <p role="alert" className="page-subtitle" style={{ color: 'var(--color-danger)' }}>{error}</p>}
+      {loading && 
+      <p className="page-subtitle">
+        Loading booking services from the backend...
+      </p>
+      }
+      {!loading && !error && companies.length === 0 && 
+      <p className="page-subtitle">
+        No booking companies are registered yet.
+      </p>
+      }
+      {error && 
+      <p role="alert" className="page-subtitle" style={{ color: 'var(--color-danger)' }}>
+        {error}
+      </p>
+      }
     </div>
   </div>
 };
