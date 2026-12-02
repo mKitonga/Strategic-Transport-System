@@ -26,6 +26,7 @@ export const ApproveDrivers = () => {
   const [drivers, setDrivers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
   const [busyDriverId, setBusyDriverId] = useState(null);
 
   const loadDrivers = async () => {
@@ -47,10 +48,14 @@ export const ApproveDrivers = () => {
 
   const handleApprove = async (driverId) => {
     setBusyDriverId(driverId);
+    setError('');
+    setSuccess('');
     try {
-      await approveSaccoDriver(driverId);
+      const response = await approveSaccoDriver(driverId);
+      setSuccess(response.message);
       await loadDrivers();
     } catch (requestError) {
+      setSuccess('');
       setError(requestError.message);
     } finally {
       setBusyDriverId(null);
@@ -61,11 +66,15 @@ export const ApproveDrivers = () => {
     if (action === 'block' && !window.confirm(`Block ${driver.name} from using their SACCO account?`)) return;
     setBusyDriverId(driver.id);
     setError('');
+    setSuccess('');
     try {
-      if (action === 'block') await blockSaccoDriver(driver.id);
-      else await unblockSaccoDriver(driver.id);
+      const response = action === 'block'
+        ? await blockSaccoDriver(driver.id)
+        : await unblockSaccoDriver(driver.id);
+      setSuccess(response.message);
       await loadDrivers();
     } catch (requestError) {
+      setSuccess('');
       setError(requestError.message);
     } finally {
       setBusyDriverId(null);
@@ -88,6 +97,7 @@ export const ApproveDrivers = () => {
         </p> 
         : null
         }
+      {success ? <p className="auth-feedback table-success-text" role="status">{success}</p> : null}
 
       <div className="card" style={{ padding: 0 }}>
         <div className="data-table-wrap">

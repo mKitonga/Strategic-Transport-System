@@ -61,7 +61,7 @@ class SaccoAdminController extends Controller
             ->where('sacco_name', $admin->sacco_name)
             ->first();
 
-        abort_unless($driver, 404, 'Driver not found for this SACCO.');
+        abort_unless($driver, 404, __('messages.sacco_driver_not_found'));
 
         DB::table('users')
             ->where('id', $driverId)
@@ -71,7 +71,7 @@ class SaccoAdminController extends Controller
             ]);
 
         return response()->json([
-            'message' => 'Driver approved successfully.',
+            'message' => __('messages.sacco_driver_approved'),
         ]);
     }
 
@@ -85,17 +85,46 @@ class SaccoAdminController extends Controller
             ->where('sacco_name', $admin->sacco_name)
             ->first();
 
-        abort_unless($driver, 404, 'Driver not found for this SACCO.');
+        abort_unless($driver, 404, __('messages.sacco_driver_not_found'));
 
         DB::table('users')
             ->where('id', $driverId)
             ->update([
-                'status' => 'block',
+                'status' => 'blocked',
                 'updated_at' => now(),
             ]);
 
         return response()->json([
-            'message' => 'Driver blocked successfully.',
+            'message' => __('messages.sacco_driver_blocked'),
+        ]);
+    }
+
+    public function unblockDriver(Request $request, int $driverId): JsonResponse
+    {
+        $admin = $this->requireSaccoAdmin($request);
+
+        $driver = DB::table('users')
+            ->where('id', $driverId)
+            ->where('role', 'sacco_driver')
+            ->where('sacco_name', $admin->sacco_name)
+            ->first();
+
+        abort_unless($driver, 404, __('messages.sacco_driver_not_found'));
+        abort_unless(
+            in_array($driver->status, ['blocked', 'block'], true),
+            422,
+            __('messages.sacco_driver_not_blocked')
+        );
+
+        DB::table('users')
+            ->where('id', $driverId)
+            ->update([
+                'status' => 'active',
+                'updated_at' => now(),
+            ]);
+
+        return response()->json([
+            'message' => __('messages.sacco_driver_unblocked'),
         ]);
     }
 
